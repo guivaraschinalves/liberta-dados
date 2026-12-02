@@ -1,5 +1,5 @@
 #!/bin/bash
-# Renderiza os 7 cards de "2026, até agora" (2026.html) para o feed do Instagram (4:5, 1080×1350)
+# Renderiza os 7 cards de "2026, até agora" (cards-2026.html) para o feed do Instagram (4:5, 1080×1350)
 # e para os stories (9:16), em PNG e JPG: cards/2026/2026-N-<tamanho>.<ext>.
 # Serve a página sozinho em http://127.0.0.1:8790. Precisa de um Chrome e de um Python com Pillow (PY).
 set -e
@@ -15,7 +15,7 @@ for t in 4x5:1080:1350 9x16:1080:1920; do
   IFS=: read nome w h <<< "$t"
   for n in 0 1 2 3 4 5 6; do
     "$CH" --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=6000 \
-      --window-size=$w,$h --screenshot="cards/2026/2026-$n-$nome.png" "http://127.0.0.1:8790/2026.html?card=$n&w=$w&h=$h" 2>/dev/null
+      --window-size=$w,$h --screenshot="cards/2026/2026-$n-$nome.png" "http://127.0.0.1:8790/cards-2026.html?card=$n&w=$w&h=$h" 2>/dev/null
   done
 done
 "$PY" -c "

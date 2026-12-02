@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>2026 até agora</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=block">
+<style>
+  /* Um card por vez: cards-2026.html?card=0..6. Padrão 1080×1350 (Instagram 4:5). Mesmo estilo de cards.html. */
+  :root { --verde: #1ed760; --cinza: #6f777b; --suave: #9aa1a4; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Inter", Arial, sans-serif; color: #fff; }
+  .card { width: var(--w); height: var(--h); padding: 64px 84px 56px; display: flex; flex-direction: column;
+    background: radial-gradient(80% 55% at 100% 0%, rgba(30,215,96,.30) 0%, rgba(0,52,42,.35) 35%, rgba(0,0,0,0) 70%), #000; }
+  .marca { font-size: 22px; padding-bottom: 14px; margin-bottom: 40px;
+    border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--verde), rgba(30,215,96,0)) 1; }
+  h1 { font-size: 50px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--verde); }
+  .sub { font-size: 24px; font-weight: 300; color: var(--suave); margin-top: 12px; }
+  .graf { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--secgap, 44px); }
+  .barras { position: relative; display: grid; gap: var(--gap, 34px); }
+  .secao { font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--verde); margin-bottom: -10px; }
+  .secao.neg { color: var(--suave); }
+  .nome { display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; font-weight: 400; }
+  .nome small { font-size: 21px; font-weight: 300; color: var(--suave); margin-left: 10px; }
+  .nome b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .nome b small { margin-left: 12px; }
+  .nome > span, .nome > b { position: relative; z-index: 1; background: #000; padding-right: 8px; }
+  .nome > b { padding: 0 0 0 8px; }
+  .marco { z-index: 0; }
+  .barra { position: relative; z-index: 1; }
+  .barra { height: 20px; margin-top: 10px; border-radius: 4px; background: var(--verde); }
+  .barra.parado { background: var(--cinza); }
+  .marco { position: absolute; top: -12px; bottom: -44px; border-left: 2px dashed #fff; }
+  .marco span { position: absolute; bottom: 0; left: 10px; white-space: nowrap; font-size: 21px; color: #fff; font-weight: 300; }
+  .rodape { font-size: 17px; line-height: 1.5; color: var(--suave); font-weight: 300; }
+  .grande { font-size: 150px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--verde); }
+  .grande small { font-size: 54px; letter-spacing: -.02em; margin-left: 14px; color: #fff; }
+  .capa h1 { font-size: 96px; line-height: 1.02; letter-spacing: -.035em; }
+  .lista { list-style: none; padding: 0; display: grid; gap: 22px; font-size: 32px; font-weight: 400; }
+  .lista li { display: flex; gap: 22px; align-items: baseline; }
+  .lista li span { color: var(--verde); font-weight: 700; font-variant-numeric: tabular-nums; width: 48px; }
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+<script>
+(async function () {
+  const D = await (await fetch("dados/2026-ate-agora.json", { cache: "no-cache" })).json();
+  const q = new URLSearchParams(location.search);
+  const n = +(q.get("card") || 0), LW = +(q.get("w") || 1080), LH = +(q.get("h") || 1350);
+  const raiz = document.documentElement.style;
+  raiz.setProperty("--w", LW + "px"); raiz.setProperty("--h", LH + "px");
+  const pagina = document.createElement("style");
+  pagina.textContent = `@page { size: ${LW}px ${LH}px; margin: 0; }`;
+  document.head.appendChild(pagina);
+  const nf = d => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = x => (x >= 0 ? "+" : "−") + nf(1).format(Math.abs(x)) + "%";
+  const W = LW - 168;
+
+  // Barras com a largura proporcional ao valor absoluto; negativos em cinza.
+  function barras(itens, opc = {}) {
+    const max = opc.max || Math.max(...itens.map(i => Math.abs(i.x)));
+    const linhas = itens.map(i => `<div><div class="nome"><span>${i.nome}${i.det ? `<small>${i.det}</small>` : ""}</span><b>${i.rot}${i.rot2 ? `<small>${i.rot2}</small>` : ""}</b></div>
+      ${opc.semBarra ? "" : `<div class="barra ${i.x < 0 || i.cinza ? "parado" : ""}" style="width:${Math.max(6, Math.abs(i.x) / max * W)}px"></div>`}</div>`).join("");
+    const m = opc.marco ? `<div class="marco" style="left:${opc.marco[0] / max * W}px"><span>${opc.marco[1]}</span></div>` : "";
+    return `<div class="barras">${linhas}${m}</div>`;
+  }
+  const marca = `<div class="marca">Liberta Investimentos</div>`;
+  const rodape = (t, aviso = true) => `<div class="rodape">${t}${aviso ? " Rentabilidade passada não é garantia de rentabilidade futura." : ""}</div>`;
+  const acoes = (B, titulo, sub) => `${marca}<h1>${titulo}</h1><p class="sub">${sub}</p>
+    <div class="graf">${barras(B.itens.map(i => ({ nome: i.nome, det: i.ticker, x: i.ret, rot: pct(i.ret) })),
+      { marco: [B.indice.ret, `${B.indice.nome} ${pct(B.indice.ret)}`] })}</div>
+    ${rodape(B.fonte)}`;
+
+  let h = "";
+  if (n === 0) h = `${marca}<div class="graf capa"><h1>2026,<br><em>até agora</em></h1>
+      <p class="sub" style="font-size:30px;margin-top:20px">Os números do ano na bolsa, no câmbio e na inflação</p>
+      <ul class="lista" style="margin-top:56px">
+        <li><span>01</span>As ações que mais subiram no Ibovespa</li>
+        <li><span>02</span>As que mais subiram no S&amp;P 500</li>
+        <li><span>03</span>As moedas que mais ganharam e perderam</li>
+        <li><span>04</span>Quem mais pagou dividendos no Brasil</li>
+        <li><span>05</span>Onde a inflação está mais alta e mais baixa</li>
+        <li><span>06</span>A idade do investidor brasileiro na B3</li>
+      </ul></div>
+    <div class="rodape">Dados mais recentes de cada fonte, de outubro a 2 de dezembro de 2026.</div>`;
+  if (n === 1) h = acoes(D.ibov, `As 5 ações do Ibovespa que <em>mais subiram</em> em 2026`, `Retorno no ano até ${D.ibov.ate}, com dividendos`);
+  if (n === 2) h = acoes(D.sp500, `As 5 ações do S&amp;P 500 que <em>mais subiram</em> em 2026`, `Retorno no ano até ${D.sp500.ate}, em dólar`);
+  if (n === 3) {
+    const M = D.moedas, max = Math.max(...[...M.melhores, ...M.piores].map(i => Math.abs(i.ret)));
+    h = `${marca}<h1>As moedas que mais <em>ganharam</em> e mais perderam em 2026</h1><p class="sub">Variação contra o dólar no ano · real: ${pct(M.real)}</p>
+      <div class="graf"><div class="secao">Mais ganharam</div>${barras(M.melhores.map(i => ({ nome: i.nome, x: i.ret, rot: pct(i.ret) })), { max })}
+      <div class="secao neg">Mais perderam</div>${barras(M.piores.map(i => ({ nome: i.nome, x: i.ret, rot: pct(i.ret) })), { max })}</div>
+      ${rodape(M.fonte, false)}`;
+  }
+  if (n === 4) h = `${marca}<h1>As 3 empresas que <em>mais pagaram dividendos</em> em 2026</h1><p class="sub">Dividendos e juros sobre capital próprio pagos no ano, em reais</p>
+    <div class="graf">${barras(D.dividendos.itens.map(i => ({ nome: i.nome, det: i.ticker, x: i.bi, rot: "R$ " + nf(1).format(i.bi) + " bi" })))}</div>
+    ${rodape(D.dividendos.fonte)}`;
+  if (n === 5) {
+    const I = D.inflacao;
+    h = `${marca}<h1>Onde a inflação está <em>mais alta</em> e mais baixa em 2026</h1><p class="sub">Inflação ao consumidor acumulada de janeiro a setembro</p>
+      <div class="graf"><div class="secao">Mais alta</div>${barras(I.maiores.map(i => ({ nome: i.nome, x: i.v, rot: nf(1).format(i.v) + "%" })))}
+      <div class="secao neg">Mais baixa</div>${barras(I.menores.map(i => ({ nome: i.nome, x: i.v, rot: (i.v < 0 ? "−" : "") + nf(1).format(Math.abs(i.v)) + "%", rot2: i.v < 0 ? "deflação" : "" })), { semBarra: true })}</div>
+      ${rodape(I.fonte, false)}`;
+  }
+  if (n === 6) {
+    const A = D.idade, top = A.faixas.reduce((a, b) => b.contas > a.contas ? b : a);
+    h = `${marca}<h1>A idade do <em>investidor</em> na B3</h1>
+      <div style="margin-top:34px"><div class="grande" style="font-size:124px">${A.destaque}<small>anos</small></div>
+      <p class="sub">a faixa com mais investidores: ${nf(1).format(top.contas / A.contas * 100)}% das ${nf(2).format(A.contas / 1e6)} milhões de contas</p></div>
+      <div class="graf">${barras(A.faixas.map(f => ({ nome: f.nome, x: f.contas, cinza: f !== top, rot: nf(1).format(f.contas / A.contas * 100) + "%",
+        rot2: f.contas >= 1e6 ? nf(2).format(f.contas / 1e6) + " mi" : nf(0).format(f.contas / 1e3) + " mil" })))}</div>
+      <div class="rodape">${A.fonte}</div>`;
+  }
+  document.getElementById("card").innerHTML = h;
+  await document.fonts.ready;
+  // Encolhe o espaço entre as barras até o gráfico caber no formato escolhido
+  const graf = document.querySelector(".graf");
+  const todas = [...document.querySelectorAll(".barras")];
+  const altura = () => [...graf.children].reduce((s, e) => s + e.offsetHeight, 0) + 60;
+  for (let g = 34; g >= 6 && altura() > graf.clientHeight; g -= 2) raiz.setProperty("--gap", g + "px");
+})();
+</script>
+</body>
+</html>
