@@ -2,125 +2,413 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026, até agora</title>
-<meta name="description" content="Os números de 2026 até agora: ações que mais subiram no Ibovespa e no S&P 500, moedas que mais ganharam e perderam, maiores pagadoras de dividendos, inflação no mundo e a idade do investidor na B3.">
+<meta name="description" content="Os números de 2026 até agora, tela a tela: ações que mais subiram no Ibovespa e no S&P 500, dividendos, moedas, inflação no mundo e a idade do investidor na B3.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap">
 <style>
-  /* Identidade Liberta: preto, verde #1ED760, verdes-escuros, Inter. Mesmo visual de retornos.html. */
-  :root {
-    --bg: #000; --cartao: #0b0f0e; --fg: #fff; --suave: #a7adb0; --borda: #1d2a26;
-    --verde: #1ed760; --cinza: #6f777b;
-    color-scheme: dark;
-  }
+  /* Identidade Liberta: preto, verde #1ED760, verdes-escuros, Inter. Telas cheias passadas na vertical. */
+  :root { --bg: #000; --cartao: #0b0f0e; --fg: #fff; --suave: #a7adb0; --borda: #1d2a26; --verde: #1ed760; --cinza: #6f777b; color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Inter", Arial, sans-serif; line-height: 1.5; }
-  .topo { background: radial-gradient(120% 140% at 100% 0%, rgba(30,215,96,.45) 0%, rgba(0,52,42,.5) 30%, rgba(0,0,0,0) 62%), #000; }
-  main { max-width: 1280px; margin: 0 auto; padding: 0 16px 48px; }
-  .marca { display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 22px 0 10px; font-size: .92rem;
-    border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, var(--verde), rgba(30,215,96,0)) 1; }
-  .marca nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px; }
-  .marca a { color: var(--suave); text-decoration: none; }
-  .marca a.atual, .marca a:hover { color: var(--verde); }
-  header { padding: 34px 0 20px; }
-  h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.1; margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; }
-  h1 em { font-style: normal; color: var(--verde); }
-  .sub { color: var(--suave); font-weight: 300; margin: 0; max-width: 80ch; }
-  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 16px; margin-top: 8px; }
-  .painel { border: 1px solid var(--borda); border-radius: 12px; background: var(--cartao); padding: 20px 22px 18px; display: flex; flex-direction: column; }
-  .painel h2 { font-size: 1.25rem; line-height: 1.2; margin: 0; font-weight: 800; letter-spacing: -.01em; }
-  .painel h2 em { font-style: normal; color: var(--verde); }
-  .painel .sub { font-size: .9rem; margin-top: 4px; }
-  .num { color: var(--verde); font-weight: 800; font-size: .8rem; letter-spacing: .1em; margin-bottom: 6px; }
-  .barras { display: grid; gap: 12px; margin: 18px 0 14px; }
-  .secao { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--verde); margin: 6px 0 -4px; }
-  .secao.neg { color: var(--suave); }
-  .linha .nome { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .98rem; }
-  .linha .nome small { color: var(--suave); font-weight: 300; font-size: .8rem; margin-left: 8px; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Inter", Arial, sans-serif; line-height: 1.45; }
+  button { font: inherit; color: inherit; }
+  .barra-topo { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px max(16px, env(safe-area-inset-left)); font-size: .84rem; background: linear-gradient(#000 30%, rgba(0,0,0,0)); }
+  .barra-topo nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; }
+  .barra-topo a { color: var(--suave); text-decoration: none; }
+  .barra-topo a.atual, .barra-topo a:hover { color: var(--verde); }
+  .tela { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; position: relative; display: flex; justify-content: center; overflow: hidden;
+    background: radial-gradient(90% 60% at var(--gx, 100%) var(--gy, 0%), rgba(30,215,96,.34) 0%, rgba(0,52,42,.42) 34%, rgba(0,0,0,0) 70%), #000; }
+  .conteudo { width: min(640px, 100%); height: 100%; padding: 68px 22px 18px; display: flex; flex-direction: column; }
+  .kicker { color: var(--verde); font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+  .hero { margin: 10px 0 14px; }
+  .hero .rot { color: var(--suave); font-size: 1.02rem; font-weight: 300; }
+  .hero .nome { font-size: clamp(2rem, 7.5vw, 3.3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; margin-top: 2px; }
+  .hero .valor { font-size: clamp(2.6rem, 11vw, 4.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--verde); font-variant-numeric: tabular-nums; }
+  .hero .extra { color: var(--suave); font-size: .92rem; margin-top: 6px; }
+  .hero .extra b { color: var(--fg); }
+  .controles { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 12px; }
+  .grupo { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { background: transparent; border: 1px solid #3a4a45; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: .82rem; }
+  .chip:hover { border-color: var(--verde); }
+  .chip[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #000; font-weight: 700; }
+  .lista { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 11px; align-content: start; padding: 2px 6px 6px 0; overscroll-behavior: contain; }
+  .linha .nome { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .97rem; }
+  .linha .nome small { color: var(--suave); font-weight: 300; font-size: .78rem; margin-left: 8px; }
   .linha .nome b { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .linha .nome b small { margin-left: 8px; }
-  .trilho { height: 10px; margin-top: 5px; border-radius: 3px; background: #121a18; }
-  .barra { height: 100%; border-radius: 3px; background: var(--verde); }
+  .linha .pos { color: var(--suave); font-variant-numeric: tabular-nums; display: inline-block; min-width: 2.2em; font-size: .8rem; }
+  .trilho { height: 9px; margin-top: 5px; border-radius: 3px; background: #121a18; }
+  .barra { height: 100%; width: 0; border-radius: 3px; background: var(--verde); transition: width .9s cubic-bezier(.2,.8,.2,1); }
   .barra.cinza { background: var(--cinza); }
   .linha.ref .nome { color: var(--suave); font-style: italic; }
-  .grande { font-size: clamp(3rem, 8vw, 4.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--verde); margin-top: 16px; }
-  .grande small { font-size: .4em; color: var(--fg); margin-left: 10px; letter-spacing: -.01em; }
-  .fonte { color: var(--suave); font-size: .76rem; font-weight: 300; margin-top: auto; padding-top: 6px; }
-  .notas { color: var(--suave); font-size: .84rem; font-weight: 300; margin-top: 28px; display: grid; gap: 8px; max-width: 110ch; }
-  .notas h3 { color: var(--fg); font-size: 1rem; font-weight: 700; margin: 0 0 2px; }
+  .linha.destaque .nome { color: var(--verde); }
+  .secao { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin-top: 4px; }
+  .pe { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding-top: 10px; }
+  .fonte { color: var(--suave); font-size: .7rem; font-weight: 300; }
+  .btn-baixar { flex: none; background: var(--verde); color: #000; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .84rem; cursor: pointer; }
+  .painel-baixar { position: absolute; right: 16px; bottom: 62px; z-index: 5; width: min(360px, calc(100% - 32px)); background: var(--cartao); border: 1px solid #2c3a36;
+    border-radius: 14px; padding: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.6); display: none; }
+  .painel-baixar.aberto { display: block; }
+  .painel-baixar h4 { margin: 0 0 4px; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); font-weight: 700; }
+  .painel-baixar .grupo { margin-bottom: 10px; }
+  .painel-baixar .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .painel-baixar .ok { background: var(--verde); color: #000; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+  .painel-baixar .sec { background: none; border: 1px solid #3a4a45; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .82rem; }
+  .painel-baixar .nota { color: var(--suave); font-size: .72rem; margin-top: 8px; }
+  .capa h1 { font-size: clamp(3.2rem, 15vw, 6.2rem); line-height: .95; letter-spacing: -.045em; margin: auto 0 0; font-weight: 800; }
+  .capa h1 em { font-style: normal; color: var(--verde); display: block; }
+  .capa p { color: var(--suave); font-size: 1.1rem; font-weight: 300; max-width: 30ch; }
+  .capa ol { list-style: none; padding: 0; margin: 18px 0 auto; display: grid; gap: 8px; font-size: 1rem; }
+  .capa ol li span { color: var(--verde); font-weight: 800; margin-right: 10px; font-variant-numeric: tabular-nums; }
+  .capa ol a { color: inherit; text-decoration: none; }
+  .capa ol a:hover { color: var(--verde); }
+  .rolar { color: var(--suave); font-size: .85rem; animation: pula 1.6s ease-in-out infinite; }
+  @keyframes pula { 50% { transform: translateY(5px); } }
+  .resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .resumo a { border: 1px solid var(--borda); background: rgba(11,15,14,.85); border-radius: 12px; padding: 10px 12px; text-decoration: none; color: inherit; }
+  .resumo a:hover { border-color: var(--verde); }
+  .resumo small { color: var(--verde); font-weight: 800; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+  .resumo b { display: block; font-size: 1.02rem; line-height: 1.15; margin-top: 2px; }
+  .resumo span { color: var(--verde); font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .final-baixar { border: 1px solid var(--borda); border-radius: 14px; background: rgba(11,15,14,.85); padding: 12px; }
+  .final-baixar h4 { margin: 0 0 6px; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+  .final-baixar .grupo { margin-bottom: 8px; }
+  .final-baixar a.chip { color: var(--fg); }
+  .final-baixar .ok { background: var(--verde); color: #000; border: 0; border-radius: 999px; padding: 5px 14px; font-weight: 700; cursor: pointer; font-size: .82rem; }
+  .notas { scroll-snap-align: start; max-width: 760px; margin: 0 auto; padding: 72px 22px 40px; color: var(--suave); font-size: .86rem; font-weight: 300; display: grid; gap: 9px; }
+  .notas h2 { color: var(--fg); font-size: 1.2rem; margin: 0 0 4px; }
   .notas b { color: #d7dbdd; font-weight: 700; }
   .notas a { color: var(--verde); }
-  .cards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .cards a { font-size: .82rem; color: var(--fg); text-decoration: none; border: 1px solid #3a4a45; border-radius: 999px; padding: 4px 12px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cards a { font-size: .8rem; color: var(--fg); text-decoration: none; border: 1px solid #3a4a45; border-radius: 999px; padding: 3px 11px; }
   .cards a:hover { border-color: var(--verde); }
+  .pontos { position: fixed; right: max(10px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); z-index: 9; display: grid; gap: 9px; }
+  .pontos button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #3a4a45; cursor: pointer; }
+  .pontos button.atual { background: var(--verde); transform: scale(1.35); }
+  .busca { display: flex; gap: 8px; align-items: center; margin: -4px 0 10px; font-size: .86rem; color: var(--suave); }
+  .busca select { background: #0b0f0e; color: var(--fg); border: 1px solid #3a4a45; border-radius: 8px; padding: 4px 6px; font: inherit; max-width: 60%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .barra { transition: none; } .rolar { animation: none; } }
+  @media (max-width: 700px) { .conteudo { padding-right: 30px; } .pontos { gap: 7px; } .pontos button { width: 7px; height: 7px; } }
+  @media (max-height: 640px) { .hero .valor { font-size: 2.4rem; } .hero .nome { font-size: 1.8rem; } .conteudo { padding-top: 58px; } }
 </style>
 </head>
 <body>
-<div class="topo"><main style="padding-bottom:8px">
-  <div class="marca"><span>Liberta Investimentos</span>
-    <nav><a href="index.html">R$ 100 mil desde 2013</a><a href="retornos.html">Retorno por ano</a><a href="2026.html" class="atual">2026, até agora</a></nav></div>
-  <header>
-    <h1>2026, <em>até agora</em></h1>
-    <p class="sub">Os números do ano na bolsa, no câmbio, nos dividendos e na inflação, com o dado mais recente de cada fonte.</p>
-  </header>
-</main></div>
-<main>
-  <div class="grade" id="grade"></div>
-  <section class="notas" id="notas">
-    <h3>Notas e fontes</h3>
-    <div><b>Ações do Ibovespa.</b> Retorno total (com dividendos) das 76 ações da carteira do Ibovespa, de 30/12/2025 a 30/11/2026, pela Comdinheiro. Só pelo preço, sem dividendos, a ordem muda: Fleury, Assaí, Ultrapar, PRIO e Eneva lideram.</div>
-    <div><b>Ações do S&amp;P 500.</b> Retorno total em dólar de 31/12/2025 a 01/12/2026, pela ChartRow e pela Redstone, conferido com cotações do Yahoo Finance.</div>
-    <div><b>Moedas.</b> Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas, pela currency-api; as 29 principais foram conferidas com o Banco Central Europeu. O rial iraniano usa a cotação de venda no mercado livre, pelo Bonbast (135.550 para 296.000 tomans por dólar), porque a série oficial trocou de base em janeiro.</div>
-    <div><b>Dividendos.</b> Dividendos e juros sobre capital próprio com pagamento de 01/01 a 02/12/2026, por ação, na Comdinheiro, vezes o total de ações ordinárias e preferenciais (inclui ações em tesouraria). É uma estimativa, não um total publicado pelas empresas.</div>
-    <div><b>Inflação.</b> Variação do índice oficial de preços ao consumidor de cada país de dezembro de 2025 a setembro de 2026, na base mensal de preços do FMI. Entram os 118 países com dado até setembro. Ficam de fora, por falta de dado, países como Sudão, Sudão do Sul, Síria e Mianmar.</div>
-    <div><b>Idade do investidor.</b> Contas de pessoas físicas na custódia da B3 em outubro de 2026, por faixa etária, pela própria B3.</div>
-    <div>Rentabilidade passada não é garantia de rentabilidade futura.</div>
-    <h3 style="margin-top:10px">Cards para o Instagram</h3>
-    <div class="cards" id="cards"></div>
-  </section>
-</main>
+<header class="barra-topo"><span>Liberta Investimentos</span>
+  <nav><a href="index.html">R$ 100 mil desde 2013</a><a href="retornos.html">Retorno por ano</a><a href="2026.html" class="atual">2026, até agora</a></nav></header>
+<nav class="pontos" id="pontos" aria-label="Telas"></nav>
+<div id="telas"></div>
+<section class="notas" id="notas">
+  <h2>Notas e fontes</h2>
+  <div><b>Ações do Ibovespa.</b> Retorno total (com dividendos) das 76 ações da carteira do Ibovespa, de 30/12/2025 a 30/11/2026, pela Comdinheiro. Só pelo preço, sem dividendos, a ordem muda: Fleury, Assaí, Ultrapar, PRIO e Eneva lideram.</div>
+  <div><b>Ações do S&amp;P 500.</b> As 50 ações que mais subiram, em retorno em dólar de 31/12/2025 a 01/12/2026, pela Redstone e pela ChartRow, conferidas com cotações do Yahoo Finance.</div>
+  <div><b>Dividendos.</b> Dividendos e juros sobre capital próprio com pagamento de 01/01 a 02/12/2026, por ação, na Comdinheiro, vezes o total de ações ordinárias e preferenciais (inclui ações em tesouraria). Levantamento entre 16 grandes pagadoras da B3; é uma estimativa, não um total publicado pelas empresas.</div>
+  <div><b>Moedas.</b> Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas, pela currency-api; as 29 principais foram conferidas com o Banco Central Europeu. O rial iraniano usa a cotação de venda no mercado livre, pelo Bonbast (135.550 para 296.000 tomans por dólar), porque a série oficial trocou de base em janeiro.</div>
+  <div><b>Inflação.</b> Variação do índice oficial de preços ao consumidor de cada país de dezembro de 2025 a setembro de 2026, na base mensal de preços do FMI. Entram os 118 países com dado até setembro.</div>
+  <div><b>Idade do investidor.</b> Contas de pessoas físicas na custódia da B3 e valor investido em outubro de 2026, por faixa etária, pela própria B3.</div>
+  <div>Rentabilidade passada não é garantia de rentabilidade futura.</div>
+  <h2 style="margin-top:12px">Cards prontos para o Instagram</h2>
+  <div class="cards" id="cards"></div>
+</section>
 <script>
 (async function () {
   const D = await (await fetch("dados/2026-ate-agora.json", { cache: "no-cache" })).json();
   const nf = d => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
   const pct = x => (x >= 0 ? "+" : "−") + nf(1).format(Math.abs(x)) + "%";
+  const pctS = x => (x < 0 ? "−" : "") + nf(1).format(Math.abs(x)) + "%";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const dnMoeda = new Intl.DisplayNames(["pt-BR"], { type: "currency" });
+  const dnPais = new Intl.DisplayNames(["pt-BR"], { type: "region" });
+  const moeda = c => { try { return cap(dnMoeda.of(c)); } catch (e) { return c; } };
+  const pais = c => { try { return dnPais.of(c); } catch (e) { return c; } };
+  const corte = (lista, n) => n === "todas" ? lista : lista.slice(0, n);
+  const faixa = n => /^Até/.test(n) ? n : / ou mais$/.test(n) ? n.replace(" ou mais", " anos ou mais") : n + " anos";
+  const mi = v => v >= 1e6 ? nf(2).format(v / 1e6) + " mi" : nf(0).format(v / 1e3) + " mil";
 
-  // Barras horizontais com largura proporcional ao valor absoluto; negativos e referências em cinza.
-  function barras(itens, opc = {}) {
-    const max = opc.max || Math.max(...itens.map(i => Math.abs(i.x)));
-    return itens.map(i => `<div class="linha${i.ref ? " ref" : ""}"><div class="nome"><span>${esc(i.nome)}${i.det ? `<small>${esc(i.det)}</small>` : ""}</span>
-      <b>${i.rot}${i.rot2 ? `<small>${i.rot2}</small>` : ""}</b></div>
-      ${opc.semBarra ? "" : `<div class="trilho"><div class="barra${i.x < 0 || i.cinza || i.ref ? " cinza" : ""}" style="width:${Math.max(1, Math.abs(i.x) / max * 100)}%"></div></div>`}</div>`).join("");
-  }
-  const painel = (n, titulo, sub, corpo, fonte) => `<section class="painel"><div class="num">${String(n).padStart(2, "0")}</div>
-    <h2>${titulo}</h2><p class="sub">${sub}</p>${corpo}<div class="fonte">${esc(fonte)}</div></section>`;
-  const acoes = B => `<div class="barras">${barras([
-      ...B.itens.map(i => ({ nome: i.nome, det: i.ticker, x: i.ret, rot: pct(i.ret) })),
-      { nome: B.indice.nome, x: B.indice.ret, rot: pct(B.indice.ret), ref: true }])}</div>`;
+  const ib = D.ibov.todas, sp = D.sp500.top50, dv = D.dividendos.top10;
+  const mo = D.moedas.todas.map(m => ({ ...m, nome: moeda(m.cod) }));
+  const inf = D.inflacao.todos.map(p => ({ ...p, nome: pais(p.iso2) }));
+  const A = D.idade;
 
-  const M = D.moedas, mmax = Math.max(...[...M.melhores, ...M.piores].map(i => Math.abs(i.ret)));
-  const I = D.inflacao, A = D.idade, top = A.faixas.reduce((a, b) => b.contas > a.contas ? b : a);
-  const h = [
-    painel(1, `As 5 ações do Ibovespa que <em>mais subiram</em>`, `Retorno no ano até ${D.ibov.ate}, com dividendos`, acoes(D.ibov), D.ibov.fonte),
-    painel(2, `As 5 ações do S&amp;P 500 que <em>mais subiram</em>`, `Retorno no ano até ${D.sp500.ate}, em dólar`, acoes(D.sp500), D.sp500.fonte),
-    painel(3, `As moedas que mais <em>ganharam</em> e mais perderam`, `Variação contra o dólar no ano · real: ${pct(M.real)}`,
-      `<div class="barras"><div class="secao">Mais ganharam</div>${barras(M.melhores.map(i => ({ nome: i.nome, x: i.ret, rot: pct(i.ret) })), { max: mmax })}
-       <div class="secao neg">Mais perderam</div>${barras(M.piores.map(i => ({ nome: i.nome, x: i.ret, rot: pct(i.ret) })), { max: mmax })}</div>`, M.fonte),
-    painel(4, `As 3 empresas que <em>mais pagaram dividendos</em>`, `Dividendos e juros sobre capital próprio pagos no ano, em reais`,
-      `<div class="barras">${barras(D.dividendos.itens.map(i => ({ nome: i.nome, det: i.ticker, x: i.bi, rot: "R$ " + nf(1).format(i.bi) + " bi" })))}</div>`, D.dividendos.fonte),
-    painel(5, `Onde a inflação está <em>mais alta</em> e mais baixa`, `Inflação ao consumidor acumulada de janeiro a setembro`,
-      `<div class="barras"><div class="secao">Mais alta</div>${barras(I.maiores.map(i => ({ nome: i.nome, x: i.v, rot: nf(1).format(i.v) + "%" })))}
-       <div class="secao neg">Mais baixa</div>${barras(I.menores.map(i => ({ nome: i.nome, x: i.v, rot: (i.v < 0 ? "−" : "") + nf(1).format(Math.abs(i.v)) + "%", rot2: i.v < 0 ? "deflação" : "" })), { semBarra: true })}</div>`, I.fonte),
-    painel(6, `A idade do <em>investidor</em> na B3`, `A faixa com mais investidores: ${nf(1).format(top.contas / A.contas * 100)}% das ${nf(2).format(A.contas / 1e6)} milhões de contas`,
-      `<div class="grande">${esc(A.destaque)}<small>anos</small></div>
-       <div class="barras">${barras(A.faixas.map(f => ({ nome: f.nome, x: f.contas, cinza: f !== top, rot: nf(1).format(f.contas / A.contas * 100) + "%",
-         rot2: f.contas >= 1e6 ? nf(2).format(f.contas / 1e6) + " mi" : nf(0).format(f.contas / 1e3) + " mil" })))}</div>`, A.fonte),
+  // Cada tela: estado inicial, controles, herói (número em destaque), lista, título para a imagem, tabela para CSV.
+  const T = [
+    { id: "ibov", k: "01 · Ibovespa", gx: "100%", gy: "0%", estado: { lado: "alta", n: 5 },
+      controles: [["lado", [["alta", "Mais subiram"], ["baixa", "Mais caíram"]]], ["n", [[5, "Top 5"], [10, "Top 10"], ["todas", "Todas"]]]],
+      heroi: e => { const x = e.lado === "alta" ? ib[0] : ib[ib.length - 1];
+        return { rot: e.lado === "alta" ? "A ação que mais subiu no Ibovespa em 2026" : "A ação que mais caiu no Ibovespa em 2026", nome: x.nome, v: x.ret, fmt: pct,
+          extra: `O índice subiu <b>${pct(D.ibov.indice.ret)}</b> no ano, com dividendos.` }; },
+      vista: e => { const l = e.lado === "alta" ? ib : [...ib].reverse(); const it = corte(l, e.n);
+        const n = it.length, todas = e.n === "todas";
+        return { titulo: todas ? ["As 76 ações do ", ["Ibovespa"], " em 2026"] : [`As ${n} ações do Ibovespa que `, [e.lado === "alta" ? "mais subiram" : "mais caíram"], " em 2026"],
+          sub: `Retorno no ano até ${D.ibov.ate}, com dividendos`, posicao: true,
+          secoes: [{ itens: it.map(i => ({ nome: i.nome, det: i.ticker, x: i.ret, rot: pct(i.ret) })) }],
+          marco: e.lado === "alta" ? [D.ibov.indice.ret, `Ibovespa ${pct(D.ibov.indice.ret)}`] : null, fonte: D.ibov.fonte, aviso: true }; },
+      csv: () => [["Posição", "Empresa", "Código", "Retorno no ano (%)"], ...ib.map((i, p) => [p + 1, i.nome, i.ticker, i.ret])] },
+
+    { id: "sp500", k: "02 · S&P 500", gx: "0%", gy: "0%", estado: { n: 5 },
+      controles: [["n", [[5, "Top 5"], [10, "Top 10"], [20, "Top 20"], [50, "Top 50"]]]],
+      heroi: () => ({ rot: "A ação que mais subiu no S&P 500 em 2026", nome: sp[0].nome, v: sp[0].ret, fmt: pct,
+        extra: `O índice subiu <b>${pct(D.sp500.indice.ret)}</b> no ano, em dólar.` }),
+      vista: e => ({ titulo: [`As ${e.n} ações do S&P 500 que `, ["mais subiram"], " em 2026"], sub: `Retorno no ano até ${D.sp500.ate}, em dólar`, posicao: true,
+        secoes: [{ itens: corte(sp, e.n).map(i => ({ nome: i.nome, det: i.ticker, x: i.ret, rot: pct(i.ret) })) }],
+        marco: [D.sp500.indice.ret, `S&P 500 ${pct(D.sp500.indice.ret)}`], fonte: D.sp500.fonte, aviso: true }),
+      csv: () => [["Posição", "Empresa", "Código", "Setor", "Retorno no ano (%)"], ...sp.map((i, p) => [p + 1, i.nome, i.ticker, i.setor, i.ret])] },
+
+    { id: "dividendos", k: "03 · Dividendos", gx: "100%", gy: "100%", estado: { n: 3 },
+      controles: [["n", [[3, "Top 3"], [5, "Top 5"], [10, "Top 10"]]]],
+      heroi: () => ({ rot: "A empresa que mais pagou dividendos em 2026", nome: dv[0].nome, v: dv[0].bi, fmt: v => "R$ " + nf(1).format(v) + " bi",
+        extra: `Somando dividendos e juros sobre capital próprio pagos de janeiro a novembro.` }),
+      vista: e => ({ titulo: [`As ${e.n} empresas que `, ["mais pagaram dividendos"], " em 2026"], sub: "Dividendos e juros sobre capital próprio pagos no ano, em reais", posicao: true,
+        secoes: [{ itens: corte(dv, e.n).map(i => ({ nome: i.nome, det: i.ticker, x: i.bi, rot: "R$ " + nf(1).format(i.bi) + " bi" })) }],
+        fonte: D.dividendos.fonte + " Levantamento entre 16 grandes pagadoras.", aviso: true }),
+      csv: () => [["Posição", "Empresa", "Códigos", "Pagos em 2026 (R$ bilhões)"], ...dv.map((i, p) => [p + 1, i.nome, i.ticker, i.bi])] },
+
+    { id: "moedas", k: "04 · Moedas", gx: "0%", gy: "100%", estado: { lado: "alta", n: 3 },
+      controles: [["lado", [["alta", "Mais ganharam"], ["baixa", "Mais perderam"]]], ["n", [[3, "Top 3"], [5, "Top 5"], [10, "Top 10"], ["todas", "Todas"]]]],
+      heroi: e => { const x = e.lado === "alta" ? mo[0] : mo[mo.length - 1], br = mo.findIndex(m => m.cod === "BRL");
+        return { rot: e.lado === "alta" ? "A moeda que mais ganhou contra o dólar em 2026" : "A moeda que mais perdeu contra o dólar em 2026", nome: x.nome, v: x.ret, fmt: pct,
+          extra: `E o real? <b>${pct(mo[br].ret)}</b>, ${br + 1}º entre ${mo.length} moedas.` }; },
+      vista: e => { const l = e.lado === "alta" ? mo : [...mo].reverse(); const it = corte(l, e.n), max = Math.max(...it.map(i => Math.abs(i.ret)));
+        return { titulo: e.n === "todas" ? [`As ${mo.length} moedas `, ["contra o dólar"], " em 2026"] : [`As ${it.length} moedas que mais `, [e.lado === "alta" ? "ganharam" : "perderam"], " em 2026"],
+          sub: `Variação contra o dólar no ano · real: ${pct(D.moedas.real)}`, posicao: true, max,
+          secoes: [{ itens: it.map(i => ({ nome: i.nome, det: i.cod, x: i.ret, rot: pct(i.ret), destaque: i.cod === "BRL" })) }], fonte: D.moedas.fonte }; },
+      csv: () => [["Posição", "Moeda", "Código", "Variação contra o dólar (%)"], ...mo.map((i, p) => [p + 1, i.nome, i.cod, i.ret])] },
+
+    { id: "inflacao", k: "05 · Inflação", gx: "100%", gy: "0%", estado: { lado: "alta", n: 3 },
+      controles: [["lado", [["alta", "Mais alta"], ["baixa", "Mais baixa"]]], ["n", [[3, "Top 3"], [5, "Top 5"], [10, "Top 10"], ["todas", "Todos"]]]],
+      heroi: e => { const x = e.lado === "alta" ? inf[0] : inf[inf.length - 1], br = inf.findIndex(p => p.iso3 === "BRA");
+        return { rot: e.lado === "alta" ? "Onde a inflação mais subiu em 2026" : "Onde os preços mais caíram em 2026", nome: x.nome, v: x.v, fmt: pctS,
+          extra: `E o Brasil? <b>${pctS(inf[br].v)}</b>, ${br + 1}º entre ${inf.length} países.` }; },
+      vista: e => { const l = e.lado === "alta" ? inf : [...inf].reverse(); const it = corte(l, e.n);
+        return { titulo: e.n === "todas" ? ["A inflação de ", [`${inf.length} países`], " em 2026"] : ["Onde a inflação está ", [e.lado === "alta" ? "mais alta" : "mais baixa"], " em 2026"],
+          sub: "Inflação ao consumidor acumulada de janeiro a setembro", posicao: true,
+          secoes: [{ itens: it.map(i => ({ nome: i.nome, x: i.v, rot: pctS(i.v), rot2: i.v < 0 ? "deflação" : "", destaque: i.iso3 === "BRA" })) }], fonte: D.inflacao.fonte }; },
+      csv: () => [["Posição", "País", "Código", "Inflação de dez/2025 a set/2026 (%)"], ...inf.map((i, p) => [p + 1, i.nome, i.iso3, i.v])] },
+
+    { id: "idade", k: "06 · Investidor", gx: "0%", gy: "0%", estado: { medida: "contas" },
+      controles: [["medida", [["contas", "Por número de contas"], ["valor", "Por dinheiro investido"]]]],
+      heroi: e => { const k = e.medida === "contas" ? "contas" : "valor_bi", tot = e.medida === "contas" ? A.contas : A.valor_total_bi, top = A.faixas.reduce((a, b) => b[k] > a[k] ? b : a);
+        return e.medida === "contas"
+          ? { rot: "A faixa de idade com mais investidores na B3", nome: faixa(top.nome), v: top.contas / tot * 100, fmt: v => nf(1).format(v) + "%", extra: `das ${nf(2).format(A.contas / 1e6)} milhões de contas de pessoas físicas.` }
+          : { rot: "A faixa de idade com mais dinheiro na B3", nome: faixa(top.nome), v: top.valor_bi / tot * 100, fmt: v => nf(1).format(v) + "%", extra: `dos R$ ${nf(0).format(A.valor_total_bi)} bilhões investidos por pessoas físicas.` }; },
+      vista: e => { const k = e.medida === "contas" ? "contas" : "valor_bi", tot = e.medida === "contas" ? A.contas : A.valor_total_bi, top = A.faixas.reduce((a, b) => b[k] > a[k] ? b : a);
+        return { titulo: e.medida === "contas" ? ["A idade do ", ["investidor"], " na B3"] : ["Quem tem o ", ["dinheiro"], " na B3"],
+          sub: e.medida === "contas" ? "Contas de pessoas físicas por faixa de idade" : "Valor investido por pessoas físicas, por faixa de idade",
+          grande: top.nome.replace(" ou mais", "+").replace("Até ", "≤ ").replace(" anos", ""),
+          secoes: [{ itens: A.faixas.map(f => ({ nome: f.nome, x: f[k], cinza: f !== top, rot: nf(1).format(f[k] / tot * 100) + "%",
+            rot2: e.medida === "contas" ? mi(f.contas) : "R$ " + nf(1).format(f.valor_bi) + " bi" })) }], fonte: A.fonte.replace("contas de pessoas físicas", e.medida === "contas" ? "contas de pessoas físicas" : "valor investido por pessoas físicas") }; },
+      csv: () => [["Faixa de idade", "Contas", "% das contas", "Valor investido (R$ bilhões)", "% do valor"], ...A.faixas.map(f => [f.nome, f.contas, +(f.contas / A.contas * 100).toFixed(2), f.valor_bi, +(f.valor_bi / A.valor_total_bi * 100).toFixed(2)])] },
   ];
-  document.getElementById("grade").innerHTML = h.join("");
-  const nomes = ["Capa", "Ibovespa", "S&P 500", "Moedas", "Dividendos", "Inflação", "Idade"];
-  document.getElementById("cards").innerHTML = nomes.map((n, i) =>
+  const estados = Object.fromEntries(T.map(t => [t.id, { ...t.estado }]));
+
+  // ---------- Telas na página ----------
+  function htmlBarras(v) {
+    const todos = v.secoes.flatMap(s => s.itens), max = v.max || Math.max(...todos.map(i => Math.abs(i.x)));
+    let h = "";
+    for (const s of v.secoes) {
+      if (s.nome) h += `<div class="secao">${esc(s.nome)}</div>`;
+      h += s.itens.map((i, p) => `<div class="linha${i.destaque ? " destaque" : ""}"><div class="nome"><span>${v.posicao ? `<span class="pos">${p + 1}º</span>` : ""}${esc(i.nome)}${i.det ? `<small>${esc(i.det)}</small>` : ""}</span>
+        <b>${i.rot}${i.rot2 ? `<small>${i.rot2}</small>` : ""}</b></div>
+        <div class="trilho"><div class="barra${i.x < 0 || i.cinza ? " cinza" : ""}" data-w="${Math.max(1, Math.abs(i.x) / max * 100)}"></div></div></div>`).join("");
+    }
+    if (v.marco) h += `<div class="linha ref"><div class="nome"><span>${esc(v.marco[1].split(" ")[0] === "S&P" ? "S&P 500" : v.marco[1].split(" ")[0])}</span><b>${pct(v.marco[0])}</b></div>
+      <div class="trilho"><div class="barra cinza" data-w="${Math.max(1, Math.abs(v.marco[0]) / max * 100)}"></div></div></div>`;
+    return h;
+  }
+  const raiz = document.getElementById("telas");
+  const capa = `<section class="tela capa" id="capa" data-i="0" style="--gx:100%;--gy:0%"><div class="conteudo">
+      <h1>2026,<em>até agora</em></h1>
+      <p>Os números do ano na bolsa, nos dividendos, no câmbio e na inflação.</p>
+      <ol>${T.map((t, i) => `<li><a href="#${t.id}"><span>0${i + 1}</span>${["As ações que mais subiram no Ibovespa", "As que mais subiram no S&amp;P 500", "Quem mais pagou dividendos no Brasil", "As moedas que mais ganharam e perderam", "Onde a inflação está mais alta e mais baixa", "A idade do investidor brasileiro na B3"][i]}</a></li>`).join("")}</ol>
+      <div class="rolar">Role para começar ↓</div></div></section>`;
+  const telaHTML = (t, i) => `<section class="tela" id="${t.id}" data-i="${i + 1}" style="--gx:${t.gx};--gy:${t.gy}"><div class="conteudo">
+      <div class="kicker">${esc(t.k)}</div>
+      <div class="hero"><div class="rot"></div><div class="nome"></div><div class="valor"></div><div class="extra"></div></div>
+      <div class="controles">${t.controles.map(([ch, ops]) => `<div class="grupo" data-ch="${ch}">${ops.map(([v, r]) => `<button class="chip" data-v="${v}">${r}</button>`).join("")}</div>`).join("")}</div>
+      <div class="lista"></div>
+      <div class="pe"><div class="fonte"></div><button class="btn-baixar" data-t="${t.id}">Baixar ↓</button></div>
+      ${painelBaixar(t.id)}</div></section>`;
+  function painelBaixar(id) {
+    return `<div class="painel-baixar" data-p="${id}">
+      <h4>Tamanho</h4><div class="grupo" data-ch="tam">${[["1080x1920", "Stories 9:16"], ["1080x1350", "Feed 4:5"], ["1080x1080", "Quadrado 1:1"], ["1920x1080", "Paisagem 16:9"]].map(([v, r], i) => `<button class="chip" data-v="${v}" aria-pressed="${i === 0}">${r}</button>`).join("")}</div>
+      <h4>Formato</h4><div class="grupo" data-ch="fmt">${["PNG", "JPG", "PDF"].map((f, i) => `<button class="chip" data-v="${f.toLowerCase()}" aria-pressed="${i === 0}">${f}</button>`).join("")}</div>
+      <div class="acoes"><button class="ok" data-acao="imagem">Baixar imagem</button>${id === "tudo" ? "" : `<button class="sec" data-acao="csv">Dados em CSV</button><button class="sec" data-acao="json">JSON</button>`}</div>
+      <div class="nota">${id === "tudo" ? "Um PDF com a capa e as 6 telas, como estão agora." : "A imagem sai como a tela está agora, com as opções que você escolheu. Listas longas saem com as 20 primeiras."}</div></div>`;
+  }
+  const final = `<section class="tela" id="resumo" data-i="${T.length + 1}" style="--gx:50%;--gy:100%"><div class="conteudo">
+      <div class="kicker">Seu resumo de 2026</div>
+      <div class="hero"><div class="nome">2026 em 6 números</div></div>
+      <div class="resumo">${[
+        ["Ibovespa", ib[0].nome, pct(ib[0].ret), "ibov"], ["S&P 500", sp[0].nome, pct(sp[0].ret), "sp500"], ["Dividendos", dv[0].nome, "R$ " + nf(1).format(dv[0].bi) + " bi", "dividendos"],
+        ["Moedas", mo[0].nome, pct(mo[0].ret), "moedas"], ["Inflação", inf[0].nome, pctS(inf[0].v), "inflacao"], ["Investidor", "36 a 45 anos", nf(1).format(A.faixas[3].contas / A.contas * 100) + "%", "idade"]
+      ].map(([k, n, v, id]) => `<a href="#${id}"><small>${esc(k)}</small><b>${esc(n)}</b><span>${v}</span></a>`).join("")}</div>
+      <div class="final-baixar" style="position:relative">
+        <h4>Baixar tudo</h4>
+        <div class="grupo" data-ch="tam" data-p2="tudo">${[["1080x1920", "Stories 9:16"], ["1080x1350", "Feed 4:5"], ["1080x1080", "Quadrado 1:1"], ["1920x1080", "Paisagem 16:9"]].map(([v, r], i) => `<button class="chip" data-v="${v}" aria-pressed="${i === 0}">${r}</button>`).join("")}</div>
+        <div class="acoes" style="display:flex;gap:8px;flex-wrap:wrap"><button class="ok" data-acao="pdf-tudo">PDF com todas as telas</button><button class="chip" data-acao="csv-tudo">Todos os dados (CSV)</button><a class="chip" href="dados/2026-ate-agora.json" download style="text-decoration:none">JSON</a></div>
+      </div>
+      <div class="fonte" style="margin-top:10px">Role para as notas e fontes ↓</div></div></section>`;
+  raiz.innerHTML = capa + T.map(telaHTML).join("") + final;
+
+  function pintar(t, animar = true) {
+    const e = estados[t.id], sec = document.getElementById(t.id), v = t.vista(e), h = t.heroi(e);
+    sec.querySelectorAll(".controles .grupo").forEach(g => g.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(String(e[g.dataset.ch]) === b.dataset.v))));
+    sec.querySelector(".hero .rot").textContent = h.rot;
+    sec.querySelector(".hero .nome").textContent = h.nome;
+    sec.querySelector(".hero .extra").innerHTML = h.extra || "";
+    contar(sec.querySelector(".hero .valor"), h.v, h.fmt, animar && sec.classList.contains("vista"));
+    const lista = sec.querySelector(".lista");
+    lista.innerHTML = htmlBarras(v); lista.scrollTop = 0;
+    sec.querySelector(".fonte").textContent = v.fonte;
+    if (sec.classList.contains("vista")) crescer(sec);
+  }
+  function crescer(sec) { requestAnimationFrame(() => requestAnimationFrame(() => sec.querySelectorAll(".barra").forEach(b => b.style.width = b.dataset.w + "%"))); }
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function contar(el, v, fmt, animar) {
+    if (!animar || calmo) { el.textContent = fmt(v); return; }
+    const t0 = performance.now(), dur = 900;
+    const passo = t => { const p = Math.min(1, (t - t0) / dur), q = 1 - Math.pow(1 - p, 3); el.textContent = fmt(v * q); if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }
+  T.forEach(t => pintar(t, false));
+  if (location.hash) { const alvo = document.getElementById(location.hash.slice(1)); if (alvo) alvo.scrollIntoView({ behavior: "instant" }); }
+
+  // Controles
+  raiz.addEventListener("click", ev => {
+    const chip = ev.target.closest(".controles .chip");
+    if (chip) { const sec = chip.closest(".tela"), t = T.find(x => x.id === sec.id), ch = chip.parentElement.dataset.ch, val = chip.dataset.v;
+      estados[t.id][ch] = /^\d+$/.test(val) ? +val : val; pintar(t); return; }
+    const bb = ev.target.closest(".btn-baixar");
+    if (bb) { const p = bb.closest(".conteudo").querySelector(".painel-baixar"); document.querySelectorAll(".painel-baixar.aberto").forEach(x => x !== p && x.classList.remove("aberto")); p.classList.toggle("aberto"); return; }
+    const op = ev.target.closest(".painel-baixar .chip, .final-baixar .grupo .chip");
+    if (op) { op.parentElement.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b === op))); return; }
+    const ac = ev.target.closest("[data-acao]");
+    if (ac) { acao(ac); return; }
+    if (!ev.target.closest(".painel-baixar")) document.querySelectorAll(".painel-baixar.aberto").forEach(x => x.classList.remove("aberto"));
+  });
+
+  // Tela visível: anima, marca o ponto lateral
+  const pontos = document.getElementById("pontos"), secs = [...document.querySelectorAll(".tela")];
+  pontos.innerHTML = secs.map((s, i) => `<button aria-label="Tela ${i + 1}" data-i="${i}"></button>`).join("");
+  pontos.addEventListener("click", e => { const b = e.target.closest("button"); if (b) secs[+b.dataset.i].scrollIntoView(); });
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const s = en.target; pontos.querySelectorAll("button").forEach((b, i) => b.classList.toggle("atual", i === +s.dataset.i));
+    if (!s.classList.contains("vista")) { s.classList.add("vista"); const t = T.find(x => x.id === s.id); if (t) { const h = t.heroi(estados[t.id]); contar(s.querySelector(".hero .valor"), h.v, h.fmt, true); crescer(s); } }
+  }), { threshold: .55 });
+  secs.forEach(s => obs.observe(s));
+  addEventListener("keydown", e => {
+    if (e.target.closest("input,select,textarea")) return;
+    const atual = secs.findIndex(s => Math.abs(s.getBoundingClientRect().top) < innerHeight / 2);
+    if (["ArrowDown", "PageDown", "j"].includes(e.key) && atual < secs.length - 1) { e.preventDefault(); secs[atual + 1].scrollIntoView(); }
+    if (["ArrowUp", "PageUp", "k"].includes(e.key) && atual > 0) { e.preventDefault(); secs[atual - 1].scrollIntoView(); }
+  });
+
+  // ---------- Downloads ----------
+  function baixarBlob(blob, nome) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const csvTexto = linhas => "﻿" + linhas.map(l => l.map(c => typeof c === "number" ? String(c).replace(".", ",") : `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const lerOp = (p, ch, pad) => (p.querySelector(`.grupo[data-ch="${ch}"] .chip[aria-pressed="true"]`) || {}).dataset?.v || pad;
+  let jspdf = null;
+  async function carregarPDF() {
+    if (jspdf) return jspdf;
+    await new Promise((ok, erro) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+    return (jspdf = window.jspdf.jsPDF);
+  }
+  async function acao(b) {
+    const a = b.dataset.acao, p = b.closest(".painel-baixar, .final-baixar");
+    try {
+      b.disabled = true;
+      if (a === "csv" || a === "json") { const t = T.find(x => x.id === p.dataset.p);
+        if (a === "csv") baixarBlob(new Blob([csvTexto(t.csv())], { type: "text/csv;charset=utf-8" }), `2026-${t.id}.csv`);
+        else { const l = t.csv(); baixarBlob(new Blob([JSON.stringify(l.slice(1).map(r => Object.fromEntries(l[0].map((c, i) => [c, r[i]]))), null, 2)], { type: "application/json" }), `2026-${t.id}.json`); }
+        return; }
+      if (a === "csv-tudo") { const linhas = T.flatMap(t => [[t.k], ...t.csv(), []]); baixarBlob(new Blob([csvTexto(linhas)], { type: "text/csv;charset=utf-8" }), "2026-ate-agora.csv"); return; }
+      const [W, H] = lerOp(p, "tam", "1080x1920").split("x").map(Number);
+      await document.fonts.load("800 40px Inter"); await document.fonts.load("300 20px Inter"); await document.fonts.load("400 20px Inter"); await document.fonts.load("700 20px Inter");
+      if (a === "imagem") { const t = T.find(x => x.id === p.dataset.p), fmt = lerOp(p, "fmt", "png");
+        const c = desenhar(W, H, specDe(t)); const nome = `2026-${t.id}-${W}x${H}`;
+        if (fmt === "pdf") { const P = await carregarPDF(); const doc = new P({ orientation: W > H ? "l" : "p", unit: "px", format: [W, H], hotfixes: ["px_scaling"] });
+          doc.addImage(c.toDataURL("image/jpeg", .93), "JPEG", 0, 0, W, H); doc.save(nome + ".pdf"); }
+        else c.toBlob(bl => baixarBlob(bl, `${nome}.${fmt}`), fmt === "jpg" ? "image/jpeg" : "image/png", .93);
+        return; }
+      if (a === "pdf-tudo") { const P = await carregarPDF(); const doc = new P({ orientation: W > H ? "l" : "p", unit: "px", format: [W, H], hotfixes: ["px_scaling"] });
+        [null, ...T].forEach((t, i) => { if (i) doc.addPage([W, H], W > H ? "l" : "p"); doc.addImage(desenhar(W, H, t ? specDe(t) : { capa: true }).toDataURL("image/jpeg", .93), "JPEG", 0, 0, W, H); });
+        doc.save(`2026-ate-agora-${W}x${H}.pdf`); }
+    } catch (err) { alert("Não consegui gerar o arquivo: " + err.message); }
+    finally { b.disabled = false; }
+  }
+  function specDe(t) {
+    const e = estados[t.id], v = t.vista(e);
+    return v.secoes.flatMap(s => s.itens).length > 20 ? t.vista({ ...e, n: 20 }) : v;
+  }
+
+  // Desenho no estilo dos cards: preto, brilho verde no canto, Inter, barras verdes.
+  function desenhar(W, H, s) {
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    const k = Math.min(W, H) / 1080, PX = 84 * k, LW = W - 2 * PX;
+    g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+    const r = Math.max(W, H) * .9, rg = g.createRadialGradient(W, 0, 0, W, 0, r);
+    rg.addColorStop(0, "rgba(30,215,96,.30)"); rg.addColorStop(.35, "rgba(0,52,42,.35)"); rg.addColorStop(.7, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    const fonte = (w, px) => `${w} ${px}px Inter, Arial, sans-serif`;
+    let y = 64 * k;
+    g.textBaseline = "alphabetic"; g.fillStyle = "#fff"; g.font = fonte(400, 22 * k); g.fillText("Liberta Investimentos", PX, y + 22 * k);
+    y += 36 * k; const lg = g.createLinearGradient(PX, 0, W - PX, 0); lg.addColorStop(0, "#1ed760"); lg.addColorStop(1, "rgba(30,215,96,0)"); g.fillStyle = lg; g.fillRect(PX, y, LW, 2 * k); y += 40 * k;
+    function quebra(partes, px, peso, maxW) { // partes: string ou [string] (verde)
+      g.font = fonte(peso, px); const palavras = [];
+      partes.forEach(p => { const verde = Array.isArray(p), txt = verde ? p[0] : p; txt.split(/(\s+)/).forEach(w => w && palavras.push({ w, verde })); });
+      const linhas = [[]]; let x = 0;
+      for (const p of palavras) { const lw = g.measureText(p.w).width; if (p.w.trim() && x + lw > maxW && x > 0) { linhas.push([]); x = 0; if (!p.w.trim()) continue; } if (!linhas.at(-1).length && !p.w.trim()) continue; linhas.at(-1).push({ ...p, lw }); x += lw; }
+      return linhas;
+    }
+    function escreve(linhas, px, peso, lh, cor) { g.font = fonte(peso, px); for (const l of linhas) { let x = PX; y += px; for (const p of l) { g.fillStyle = p.verde ? "#1ed760" : cor; g.fillText(p.w, x, y); x += p.lw; } y += px * (lh - 1); } }
+    if (s.capa) {
+      y = H * .3; escreve(quebra(["2026,"], 140 * k, 800, LW), 140 * k, 800, 1.0, "#fff"); escreve(quebra([["até agora"]], 140 * k, 800, LW), 140 * k, 800, 1.0, "#fff");
+      y += 30 * k; escreve(quebra(["Os números do ano na bolsa, nos dividendos, no câmbio e na inflação"], 30 * k, 300, LW), 30 * k, 300, 1.3, "#9aa1a4");
+      y += 40 * k; const itens = ["As ações que mais subiram no Ibovespa", "As que mais subiram no S&P 500", "Quem mais pagou dividendos no Brasil", "As moedas que mais ganharam e perderam", "Onde a inflação está mais alta e mais baixa", "A idade do investidor brasileiro na B3"];
+      itens.forEach((t, i) => { y += 52 * k; g.font = fonte(800, 30 * k); g.fillStyle = "#1ed760"; g.fillText("0" + (i + 1), PX, y); g.font = fonte(400, 30 * k); g.fillStyle = "#fff"; g.fillText(t, PX + 66 * k, y); });
+      return c;
+    }
+    escreve(quebra(s.titulo, 50 * k, 800, LW), 50 * k, 800, 1.1, "#fff");
+    y += 6 * k; escreve(quebra([s.sub], 24 * k, 300, LW), 24 * k, 300, 1.3, "#9aa1a4");
+    if (s.grande) { y += 30 * k; g.font = fonte(800, 124 * k); g.fillStyle = "#1ed760"; y += 110 * k; g.fillText(s.grande, PX, y); const gw = g.measureText(s.grande).width; g.font = fonte(800, 54 * k); g.fillStyle = "#fff"; g.fillText("anos", PX + gw + 16 * k, y); }
+    // rodapé
+    const textoRod = s.fonte + (s.aviso ? " Rentabilidade passada não é garantia de rentabilidade futura." : "");
+    const linhasRod = quebra([textoRod], 17 * k, 300, LW), hRod = linhasRod.length * 17 * k * 1.5;
+    const topoLista = y + 40 * k, fimLista = H - 56 * k - hRod - 30 * k;
+    const itens = s.secoes.flatMap(x => x.itens), max = s.max || Math.max(...itens.map(i => Math.abs(i.x)), s.marco ? Math.abs(s.marco[0]) : 0);
+    // Paisagem com lista longa: duas colunas
+    const cols = W > H && itens.length > 8 ? 2 : 1, cgap = 64 * k, CW = (LW - (cols - 1) * cgap) / cols, porCol = Math.ceil(itens.length / cols);
+    let esc = 1, linhaH = 64 * k, gap = 34 * k; const disp = fimLista - topoLista - (s.marco ? 44 * k : 0);
+    for (gap = 34 * k; gap >= 6 * k && porCol * (linhaH + gap) - gap > disp; gap -= 2 * k);
+    if (porCol * (linhaH + gap) - gap > disp) esc = disp / (porCol * (linhaH + gap) - gap);
+    const bloco = porCol * (linhaH + gap) * esc - gap * esc;
+    const y0 = topoLista + Math.max(0, (disp - bloco) / 2);
+    itens.forEach((i, n) => {
+      const col = Math.floor(n / porCol), x0 = PX + col * (CW + cgap), yy = y0 + (n % porCol) * (linhaH + gap) * esc;
+      const fs = 28 * k * esc; g.font = fonte(400, fs); g.fillStyle = i.destaque ? "#1ed760" : "#fff"; g.fillText(i.nome, x0, yy + fs);
+      if (i.det) { const nw = g.measureText(i.nome + " ").width; g.font = fonte(300, 21 * k * esc); g.fillStyle = "#9aa1a4"; g.fillText(i.det, x0 + nw + 4 * k, yy + fs); }
+      g.textAlign = "right"; let xr = x0 + CW;
+      if (i.rot2) { g.font = fonte(300, 21 * k * esc); g.fillStyle = "#9aa1a4"; g.fillText(i.rot2, xr, yy + fs); xr -= g.measureText(i.rot2).width + 12 * k; }
+      g.font = fonte(700, fs); g.fillStyle = "#fff"; g.fillText(i.rot, xr, yy + fs); g.textAlign = "left";
+      const by = yy + fs + 10 * k * esc, bh = 20 * k * esc; g.fillStyle = (i.x < 0 || i.cinza) ? "#6f777b" : "#1ed760";
+      g.beginPath(); g.roundRect(x0, by, Math.max(6 * k, Math.abs(i.x) / max * CW), bh, 4 * k); g.fill();
+      if (s.marco) { // linha do índice só na altura da barra, sem cruzar os nomes
+        const xm = x0 + Math.abs(s.marco[0]) / max * CW; g.strokeStyle = "#fff"; g.lineWidth = 2 * k; g.setLineDash([5 * k, 5 * k]);
+        g.beginPath(); g.moveTo(xm, by - 8 * k); g.lineTo(xm, by + bh + 8 * k); g.stroke(); g.setLineDash([]);
+        if (n === itens.length - 1 || n % porCol === porCol - 1) { g.setLineDash([5 * k, 5 * k]); g.beginPath(); g.moveTo(xm, by + bh + 8 * k); g.lineTo(xm, by + bh + 40 * k); g.stroke(); g.setLineDash([]);
+          g.font = fonte(300, 21 * k); g.fillStyle = "#fff"; g.fillText(s.marco[1], xm + 10 * k, by + bh + 38 * k); }
+      }
+    });
+    y = H - 56 * k - hRod; escreve(linhasRod, 17 * k, 300, 1.5, "#9aa1a4");
+    return c;
+  }
+
+  // Cards estáticos para o Instagram
+  const nomesCards = ["Capa", "Ibovespa", "S&P 500", "Dividendos", "Moedas", "Inflação", "Investidor"];
+  document.getElementById("cards").innerHTML = nomesCards.map((n, i) =>
     `<a href="cards/2026/2026-${i}-4x5.png" download>${n} · feed</a><a href="cards/2026/2026-${i}-9x16.png" download>${n} · stories</a>`).join("");
 })();
 </script>

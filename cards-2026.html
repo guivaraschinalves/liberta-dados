@@ -80,22 +80,22 @@
       <ul class="lista" style="margin-top:56px">
         <li><span>01</span>As ações que mais subiram no Ibovespa</li>
         <li><span>02</span>As que mais subiram no S&amp;P 500</li>
-        <li><span>03</span>As moedas que mais ganharam e perderam</li>
-        <li><span>04</span>Quem mais pagou dividendos no Brasil</li>
+        <li><span>03</span>Quem mais pagou dividendos no Brasil</li>
+        <li><span>04</span>As moedas que mais ganharam e perderam</li>
         <li><span>05</span>Onde a inflação está mais alta e mais baixa</li>
         <li><span>06</span>A idade do investidor brasileiro na B3</li>
       </ul></div>
     <div class="rodape">Dados mais recentes de cada fonte, de outubro a 2 de dezembro de 2026.</div>`;
   if (n === 1) h = acoes(D.ibov, `As 5 ações do Ibovespa que <em>mais subiram</em> em 2026`, `Retorno no ano até ${D.ibov.ate}, com dividendos`);
   if (n === 2) h = acoes(D.sp500, `As 5 ações do S&amp;P 500 que <em>mais subiram</em> em 2026`, `Retorno no ano até ${D.sp500.ate}, em dólar`);
-  if (n === 3) {
+  if (n === 4) {
     const M = D.moedas, max = Math.max(...[...M.melhores, ...M.piores].map(i => Math.abs(i.ret)));
     h = `${marca}<h1>As moedas que mais <em>ganharam</em> e mais perderam em 2026</h1><p class="sub">Variação contra o dólar no ano · real: ${pct(M.real)}</p>
       <div class="graf"><div class="secao">Mais ganharam</div>${barras(M.melhores.map(i => ({ nome: i.nome, x: i.ret, rot: pct(i.ret) })), { max })}
       <div class="secao neg">Mais perderam</div>${barras(M.piores.map(i => ({ nome: i.nome, x: i.ret, rot: pct(i.ret) })), { max })}</div>
       ${rodape(M.fonte, false)}`;
   }
-  if (n === 4) h = `${marca}<h1>As 3 empresas que <em>mais pagaram dividendos</em> em 2026</h1><p class="sub">Dividendos e juros sobre capital próprio pagos no ano, em reais</p>
+  if (n === 3) h = `${marca}<h1>As 3 empresas que <em>mais pagaram dividendos</em> em 2026</h1><p class="sub">Dividendos e juros sobre capital próprio pagos no ano, em reais</p>
     <div class="graf">${barras(D.dividendos.itens.map(i => ({ nome: i.nome, det: i.ticker, x: i.bi, rot: "R$ " + nf(1).format(i.bi) + " bi" })))}</div>
     ${rodape(D.dividendos.fonte)}`;
   if (n === 5) {

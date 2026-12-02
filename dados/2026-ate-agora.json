@@ -2,75 +2,2124 @@
   "gerado_em": "2026-12-02",
   "ibov": {
     "ate": "30/11/2026",
-    "indice": { "nome": "Ibovespa", "ret": 10.69 },
+    "indice": {
+      "nome": "Ibovespa",
+      "ret": 10.69
+    },
     "itens": [
-      { "nome": "Ultrapar", "ticker": "UGPA3", "ret": 66.27 },
-      { "nome": "Fleury", "ticker": "FLRY3", "ret": 64.07 },
-      { "nome": "Assaí", "ticker": "ASAI3", "ret": 58.27 },
-      { "nome": "PRIO", "ticker": "PRIO3", "ret": 52.22 },
-      { "nome": "Petrobras", "ticker": "PETR3", "ret": 51.57 }
+      {
+        "nome": "Ultrapar",
+        "ticker": "UGPA3",
+        "ret": 66.27
+      },
+      {
+        "nome": "Fleury",
+        "ticker": "FLRY3",
+        "ret": 64.07
+      },
+      {
+        "nome": "Assaí",
+        "ticker": "ASAI3",
+        "ret": 58.27
+      },
+      {
+        "nome": "PRIO",
+        "ticker": "PRIO3",
+        "ret": 52.22
+      },
+      {
+        "nome": "Petrobras",
+        "ticker": "PETR3",
+        "ret": 51.57
+      }
     ],
-    "fonte": "Fonte: Comdinheiro. Retorno total (com dividendos) das ações do Ibovespa, de 30/12/2025 a 30/11/2026."
+    "fonte": "Fonte: Comdinheiro. Retorno total (com dividendos) das ações do Ibovespa, de 30/12/2025 a 30/11/2026.",
+    "todas": [
+      {
+        "nome": "Ultrapar",
+        "ticker": "UGPA3",
+        "ret": 66.27
+      },
+      {
+        "nome": "Fleury",
+        "ticker": "FLRY3",
+        "ret": 64.07
+      },
+      {
+        "nome": "Assaí",
+        "ticker": "ASAI3",
+        "ret": 58.27
+      },
+      {
+        "nome": "PRIO",
+        "ticker": "PRIO3",
+        "ret": 52.22
+      },
+      {
+        "nome": "Petrobras",
+        "ticker": "PETR3",
+        "ret": 51.57
+      },
+      {
+        "nome": "Copasa",
+        "ticker": "CSMG3",
+        "ret": 49.26
+      },
+      {
+        "nome": "Eneva",
+        "ticker": "ENEV3",
+        "ret": 48.27
+      },
+      {
+        "nome": "Petrobras",
+        "ticker": "PETR4",
+        "ret": 44.35
+      },
+      {
+        "nome": "Vibra",
+        "ticker": "VBBR3",
+        "ret": 40.58
+      },
+      {
+        "nome": "Metalúrgica Gerdau",
+        "ticker": "GOAU4",
+        "ret": 38.22
+      },
+      {
+        "nome": "Magazine Luiza",
+        "ticker": "MGLU3",
+        "ret": 37.3
+      },
+      {
+        "nome": "Copel",
+        "ticker": "CPLE3",
+        "ret": 36.86
+      },
+      {
+        "nome": "Gerdau",
+        "ticker": "GGBR4",
+        "ret": 33.71
+      },
+      {
+        "nome": "Caixa Seguridade",
+        "ticker": "CXSE3",
+        "ret": 33.43
+      },
+      {
+        "nome": "B3",
+        "ticker": "B3SA3",
+        "ret": 31.75
+      },
+      {
+        "nome": "Itaúsa",
+        "ticker": "ITSA4",
+        "ret": 26.82
+      },
+      {
+        "nome": "Energisa",
+        "ticker": "ENGI11",
+        "ret": 23.95
+      },
+      {
+        "nome": "Motiva",
+        "ticker": "MOTV3",
+        "ret": 23.54
+      },
+      {
+        "nome": "Rumo",
+        "ticker": "RAIL3",
+        "ret": 22.6
+      },
+      {
+        "nome": "Embraer",
+        "ticker": "EMBJ3",
+        "ret": 21.51
+      },
+      {
+        "nome": "BB Seguridade",
+        "ticker": "BBSE3",
+        "ret": 19.35
+      },
+      {
+        "nome": "BTG Pactual",
+        "ticker": "BPAC11",
+        "ret": 18
+      },
+      {
+        "nome": "Taesa",
+        "ticker": "TAEE11",
+        "ret": 17.53
+      },
+      {
+        "nome": "Sabesp",
+        "ticker": "SBSP3",
+        "ret": 17.14
+      },
+      {
+        "nome": "Allos",
+        "ticker": "ALOS3",
+        "ret": 16.76
+      },
+      {
+        "nome": "Multiplan",
+        "ticker": "MULT3",
+        "ret": 16.52
+      },
+      {
+        "nome": "Ambev",
+        "ticker": "ABEV3",
+        "ret": 16.44
+      },
+      {
+        "nome": "Vivo",
+        "ticker": "VIVT3",
+        "ret": 14.54
+      },
+      {
+        "nome": "Itaú Unibanco",
+        "ticker": "ITUB4",
+        "ret": 14.18
+      },
+      {
+        "nome": "Auren",
+        "ticker": "AURE3",
+        "ret": 11.88
+      },
+      {
+        "nome": "Hypera",
+        "ticker": "HYPE3",
+        "ret": 10.39
+      },
+      {
+        "nome": "Cemig",
+        "ticker": "CMIG4",
+        "ret": 9.21
+      },
+      {
+        "nome": "TIM",
+        "ticker": "TIMS3",
+        "ret": 8.63
+      },
+      {
+        "nome": "Vamos",
+        "ticker": "VAMO3",
+        "ret": 5.88
+      },
+      {
+        "nome": "Iguatemi",
+        "ticker": "IGTI11",
+        "ret": 5.34
+      },
+      {
+        "nome": "WEG",
+        "ticker": "WEGE3",
+        "ret": 4.64
+      },
+      {
+        "nome": "ISA Energia",
+        "ticker": "ISAE4",
+        "ret": 4.16
+      },
+      {
+        "nome": "Suzano",
+        "ticker": "SUZB3",
+        "ret": 3.14
+      },
+      {
+        "nome": "CSN Mineração",
+        "ticker": "CMIN3",
+        "ret": 1.41
+      },
+      {
+        "nome": "Equatorial",
+        "ticker": "EQTL3",
+        "ret": 0.91
+      },
+      {
+        "nome": "Axia Energia",
+        "ticker": "AXIA3",
+        "ret": 0.71
+      },
+      {
+        "nome": "Bradesco",
+        "ticker": "BBDC3",
+        "ret": 0.13
+      },
+      {
+        "nome": "Rede D'Or",
+        "ticker": "RDOR3",
+        "ret": -0.25
+      },
+      {
+        "nome": "Porto",
+        "ticker": "PSSA3",
+        "ret": -1.16
+      },
+      {
+        "nome": "Cury",
+        "ticker": "CURY3",
+        "ret": -3.73
+      },
+      {
+        "nome": "MBRF",
+        "ticker": "MBRF3",
+        "ret": -4.65
+      },
+      {
+        "nome": "Bradesco",
+        "ticker": "BBDC4",
+        "ret": -6.14
+      },
+      {
+        "nome": "Yduqs",
+        "ticker": "YDUQ3",
+        "ret": -6.24
+      },
+      {
+        "nome": "Smart Fit",
+        "ticker": "SMFT3",
+        "ret": -7.34
+      },
+      {
+        "nome": "Cyrela",
+        "ticker": "CYRE3",
+        "ret": -7.67
+      },
+      {
+        "nome": "Santander Brasil",
+        "ticker": "SANB11",
+        "ret": -8.96
+      },
+      {
+        "nome": "Totvs",
+        "ticker": "TOTS3",
+        "ret": -9.37
+      },
+      {
+        "nome": "CPFL Energia",
+        "ticker": "CPFE3",
+        "ret": -9.91
+      },
+      {
+        "nome": "Klabin",
+        "ticker": "KLBN11",
+        "ret": -10.66
+      },
+      {
+        "nome": "Engie Brasil",
+        "ticker": "EGIE3",
+        "ret": -10.81
+      },
+      {
+        "nome": "Usiminas",
+        "ticker": "USIM5",
+        "ret": -12.44
+      },
+      {
+        "nome": "Bradespar",
+        "ticker": "BRAP4",
+        "ret": -12.49
+      },
+      {
+        "nome": "Localiza",
+        "ticker": "RENT3",
+        "ret": -16.81
+      },
+      {
+        "nome": "Vale",
+        "ticker": "VALE3",
+        "ret": -17.71
+      },
+      {
+        "nome": "Lojas Renner",
+        "ticker": "LREN3",
+        "ret": -19.54
+      },
+      {
+        "nome": "Brava",
+        "ticker": "BRAV3",
+        "ret": -21.73
+      },
+      {
+        "nome": "Banco do Brasil",
+        "ticker": "BBAS3",
+        "ret": -22
+      },
+      {
+        "nome": "Raia Drogasil",
+        "ticker": "RADL3",
+        "ret": -23.94
+      },
+      {
+        "nome": "Tenda",
+        "ticker": "TEND3",
+        "ret": -24.45
+      },
+      {
+        "nome": "MRV",
+        "ticker": "MRVE3",
+        "ret": -25.29
+      },
+      {
+        "nome": "Cosan",
+        "ticker": "CSAN3",
+        "ret": -25.75
+      },
+      {
+        "nome": "Direcional",
+        "ticker": "DIRR3",
+        "ret": -27.97
+      },
+      {
+        "nome": "C&A",
+        "ticker": "CEAB3",
+        "ret": -28.13
+      },
+      {
+        "nome": "Minerva",
+        "ticker": "BEEF3",
+        "ret": -29.48
+      },
+      {
+        "nome": "Azzas 2154",
+        "ticker": "AZZA3",
+        "ret": -33.27
+      },
+      {
+        "nome": "Marcopolo",
+        "ticker": "POMO4",
+        "ret": -34.66
+      },
+      {
+        "nome": "Natura",
+        "ticker": "NATU3",
+        "ret": -36.64
+      },
+      {
+        "nome": "Cogna",
+        "ticker": "COGN3",
+        "ret": -36.72
+      },
+      {
+        "nome": "Vivara",
+        "ticker": "VIVA3",
+        "ret": -46.48
+      },
+      {
+        "nome": "Hapvida",
+        "ticker": "HAPV3",
+        "ret": -50.31
+      },
+      {
+        "nome": "CSN",
+        "ticker": "CSNA3",
+        "ret": -55.15
+      }
+    ]
   },
   "sp500": {
     "ate": "01/12/2026",
-    "indice": { "nome": "S&P 500", "ret": 9.2 },
+    "indice": {
+      "nome": "S&P 500",
+      "ret": 9.2
+    },
     "itens": [
-      { "nome": "Moderna", "ticker": "MRNA", "ret": 708.9 },
-      { "nome": "Sandisk", "ticker": "SNDK", "ret": 216.4 },
-      { "nome": "Dell", "ticker": "DELL", "ret": 183.4 },
-      { "nome": "Bloom Energy", "ticker": "BE", "ret": 161.5 },
-      { "nome": "Micron", "ticker": "MU", "ret": 156.5 }
+      {
+        "nome": "Moderna",
+        "ticker": "MRNA",
+        "ret": 708.9
+      },
+      {
+        "nome": "Sandisk",
+        "ticker": "SNDK",
+        "ret": 216.4
+      },
+      {
+        "nome": "Dell",
+        "ticker": "DELL",
+        "ret": 183.4
+      },
+      {
+        "nome": "Bloom Energy",
+        "ticker": "BE",
+        "ret": 161.5
+      },
+      {
+        "nome": "Micron",
+        "ticker": "MU",
+        "ret": 156.5
+      }
     ],
-    "fonte": "Fontes: ChartRow e Yahoo Finance. Retorno total em dólar, de 31/12/2025 a 01/12/2026."
+    "fonte": "Fontes: ChartRow e Yahoo Finance. Retorno total em dólar, de 31/12/2025 a 01/12/2026.",
+    "top50": [
+      {
+        "ticker": "MRNA",
+        "nome": "Moderna",
+        "setor": "Saúde",
+        "ret": 708.85
+      },
+      {
+        "ticker": "SNDK",
+        "nome": "Sandisk",
+        "setor": "Tecnologia",
+        "ret": 216.35
+      },
+      {
+        "ticker": "DELL",
+        "nome": "Dell",
+        "setor": "Tecnologia",
+        "ret": 183.39
+      },
+      {
+        "ticker": "BE",
+        "nome": "Bloom Energy",
+        "setor": "Indústria",
+        "ret": 161.5
+      },
+      {
+        "ticker": "MU",
+        "nome": "Micron",
+        "setor": "Tecnologia",
+        "ret": 156.51
+      },
+      {
+        "ticker": "OKTA",
+        "nome": "Okta",
+        "setor": "Tecnologia",
+        "ret": 138.56
+      },
+      {
+        "ticker": "MPC",
+        "nome": "Marathon Petroleum",
+        "setor": "Energia",
+        "ret": 136.94
+      },
+      {
+        "ticker": "VLO",
+        "nome": "Valero Energy",
+        "setor": "Energia",
+        "ret": 119.88
+      },
+      {
+        "ticker": "AMD",
+        "nome": "AMD",
+        "setor": "Tecnologia",
+        "ret": 116.52
+      },
+      {
+        "ticker": "STX",
+        "nome": "Seagate",
+        "setor": "Tecnologia",
+        "ret": 116.27
+      },
+      {
+        "ticker": "PANW",
+        "nome": "Palo Alto Networks",
+        "setor": "Tecnologia",
+        "ret": 115.84
+      },
+      {
+        "ticker": "APA",
+        "nome": "APA",
+        "setor": "Energia",
+        "ret": 100.17
+      },
+      {
+        "ticker": "PSX",
+        "nome": "Phillips 66",
+        "setor": "Energia",
+        "ret": 99.47
+      },
+      {
+        "ticker": "CRWD",
+        "nome": "CrowdStrike",
+        "setor": "Tecnologia",
+        "ret": 98.8
+      },
+      {
+        "ticker": "HPE",
+        "nome": "Hewlett Packard Enterprise",
+        "setor": "Tecnologia",
+        "ret": 96.61
+      },
+      {
+        "ticker": "WDC",
+        "nome": "Western Digital",
+        "setor": "Tecnologia",
+        "ret": 95.96
+      },
+      {
+        "ticker": "FTNT",
+        "nome": "Fortinet",
+        "setor": "Tecnologia",
+        "ret": 83.23
+      },
+      {
+        "ticker": "TGT",
+        "nome": "Target",
+        "setor": "Consumo básico",
+        "ret": 81.32
+      },
+      {
+        "ticker": "MRVL",
+        "nome": "Marvell",
+        "setor": "Tecnologia",
+        "ret": 81.14
+      },
+      {
+        "ticker": "TXN",
+        "nome": "Texas Instruments",
+        "setor": "Tecnologia",
+        "ret": 73.74
+      },
+      {
+        "ticker": "CRL",
+        "nome": "Charles River Laboratories",
+        "setor": "Saúde",
+        "ret": 72.85
+      },
+      {
+        "ticker": "NTAP",
+        "nome": "NetApp",
+        "setor": "Tecnologia",
+        "ret": 70.42
+      },
+      {
+        "ticker": "INTC",
+        "nome": "Intel",
+        "setor": "Tecnologia",
+        "ret": 69.49
+      },
+      {
+        "ticker": "GNRC",
+        "nome": "Generac",
+        "setor": "Indústria",
+        "ret": 69.05
+      },
+      {
+        "ticker": "P",
+        "nome": "Everpure",
+        "setor": "Tecnologia",
+        "ret": 66.38
+      },
+      {
+        "ticker": "NUE",
+        "nome": "Nucor",
+        "setor": "Materiais",
+        "ret": 66.18
+      },
+      {
+        "ticker": "TRGP",
+        "nome": "Targa Resources",
+        "setor": "Energia",
+        "ret": 65.97
+      },
+      {
+        "ticker": "HUM",
+        "nome": "Humana",
+        "setor": "Saúde",
+        "ret": 61.86
+      },
+      {
+        "ticker": "BBY",
+        "nome": "Best Buy",
+        "setor": "Consumo discricionário",
+        "ret": 60.89
+      },
+      {
+        "ticker": "VTRS",
+        "nome": "Viatris",
+        "setor": "Saúde",
+        "ret": 60.73
+      },
+      {
+        "ticker": "ILMN",
+        "nome": "Illumina",
+        "setor": "Saúde",
+        "ret": 58.85
+      },
+      {
+        "ticker": "CF",
+        "nome": "CF Industries",
+        "setor": "Materiais",
+        "ret": 58.78
+      },
+      {
+        "ticker": "MPWR",
+        "nome": "Monolithic Power Systems",
+        "setor": "Tecnologia",
+        "ret": 58.1
+      },
+      {
+        "ticker": "RVTY",
+        "nome": "Revvity",
+        "setor": "Saúde",
+        "ret": 57.49
+      },
+      {
+        "ticker": "LITE",
+        "nome": "Lumentum",
+        "setor": "Tecnologia",
+        "ret": 57.45
+      },
+      {
+        "ticker": "SWK",
+        "nome": "Stanley Black & Decker",
+        "setor": "Indústria",
+        "ret": 55.98
+      },
+      {
+        "ticker": "CNC",
+        "nome": "Centene",
+        "setor": "Saúde",
+        "ret": 55.12
+      },
+      {
+        "ticker": "PWR",
+        "nome": "Quanta Services",
+        "setor": "Indústria",
+        "ret": 54.7
+      },
+      {
+        "ticker": "DGX",
+        "nome": "Quest Diagnostics",
+        "setor": "Saúde",
+        "ret": 54.61
+      },
+      {
+        "ticker": "COP",
+        "nome": "ConocoPhillips",
+        "setor": "Energia",
+        "ret": 53.86
+      },
+      {
+        "ticker": "HST",
+        "nome": "Host Hotels & Resorts",
+        "setor": "Imobiliário",
+        "ret": 52.13
+      },
+      {
+        "ticker": "BEN",
+        "nome": "Franklin Resources",
+        "setor": "Financeiro",
+        "ret": 51.76
+      },
+      {
+        "ticker": "EOG",
+        "nome": "EOG Resources",
+        "setor": "Energia",
+        "ret": 49.99
+      },
+      {
+        "ticker": "LH",
+        "nome": "Labcorp",
+        "setor": "Saúde",
+        "ret": 49.6
+      },
+      {
+        "ticker": "ANET",
+        "nome": "Arista Networks",
+        "setor": "Tecnologia",
+        "ret": 49.36
+      },
+      {
+        "ticker": "CPAY",
+        "nome": "Corpay",
+        "setor": "Financeiro",
+        "ret": 49.22
+      },
+      {
+        "ticker": "KEYS",
+        "nome": "Keysight",
+        "setor": "Tecnologia",
+        "ret": 47.79
+      },
+      {
+        "ticker": "Q",
+        "nome": "Qnity Electronics",
+        "setor": "Tecnologia",
+        "ret": 47.07
+      },
+      {
+        "ticker": "CBOE",
+        "nome": "Cboe Global Markets",
+        "setor": "Financeiro",
+        "ret": 46.41
+      },
+      {
+        "ticker": "AMGN",
+        "nome": "Amgen",
+        "setor": "Saúde",
+        "ret": 46.32
+      }
+    ]
   },
   "moedas": {
     "melhores": [
-      { "nome": "Colón (Costa Rica)", "ret": 12.11 },
-      { "nome": "Tenge (Cazaquistão)", "ret": 10.87 },
-      { "nome": "Dólar liberiano", "ret": 9.20 }
+      {
+        "nome": "Colón (Costa Rica)",
+        "ret": 12.11
+      },
+      {
+        "nome": "Tenge (Cazaquistão)",
+        "ret": 10.87
+      },
+      {
+        "nome": "Dólar liberiano",
+        "ret": 9.2
+      }
     ],
     "piores": [
-      { "nome": "Bolívar (Venezuela)", "ret": -68.15 },
-      { "nome": "Rial (Irã)", "ret": -54.21 },
-      { "nome": "Boliviano (Bolívia)", "ret": -41.77 }
+      {
+        "nome": "Bolívar (Venezuela)",
+        "ret": -68.15
+      },
+      {
+        "nome": "Rial (Irã)",
+        "ret": -54.21
+      },
+      {
+        "nome": "Boliviano (Bolívia)",
+        "ret": -41.77
+      }
     ],
     "real": -1.55,
-    "fonte": "Fontes: currency-api, conferida com o BCE; rial iraniano no mercado livre, pelo Bonbast. Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas."
+    "fonte": "Fontes: currency-api, conferida com o BCE; rial iraniano no mercado livre, pelo Bonbast. Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas.",
+    "todas": [
+      {
+        "cod": "CRC",
+        "ret": 12.11
+      },
+      {
+        "cod": "KZT",
+        "ret": 10.87
+      },
+      {
+        "cod": "LRD",
+        "ret": 9.2
+      },
+      {
+        "cod": "KRW",
+        "ret": 8.67
+      },
+      {
+        "cod": "COP",
+        "ret": 6.51
+      },
+      {
+        "cod": "NGN",
+        "ret": 6.4
+      },
+      {
+        "cod": "AMD",
+        "ret": 5.93
+      },
+      {
+        "cod": "ZMW",
+        "ret": 5.5
+      },
+      {
+        "cod": "PYG",
+        "ret": 5.45
+      },
+      {
+        "cod": "CNY",
+        "ret": 4.89
+      },
+      {
+        "cod": "GEL",
+        "ret": 3.93
+      },
+      {
+        "cod": "DOP",
+        "ret": 3.79
+      },
+      {
+        "cod": "SCR",
+        "ret": 3.55
+      },
+      {
+        "cod": "SRD",
+        "ret": 2.15
+      },
+      {
+        "cod": "NOK",
+        "ret": 2.09
+      },
+      {
+        "cod": "PKR",
+        "ret": 1.53
+      },
+      {
+        "cod": "VND",
+        "ret": 1.1
+      },
+      {
+        "cod": "YER",
+        "ret": 0.76
+      },
+      {
+        "cod": "AFN",
+        "ret": 0.74
+      },
+      {
+        "cod": "MGA",
+        "ret": 0.74
+      },
+      {
+        "cod": "JMD",
+        "ret": 0.55
+      },
+      {
+        "cod": "BZD",
+        "ret": 0.34
+      },
+      {
+        "cod": "GTQ",
+        "ret": 0.32
+      },
+      {
+        "cod": "SOS",
+        "ret": 0.15
+      },
+      {
+        "cod": "GYD",
+        "ret": 0.14
+      },
+      {
+        "cod": "MVR",
+        "ret": 0.14
+      },
+      {
+        "cod": "ALL",
+        "ret": 0.09
+      },
+      {
+        "cod": "TTD",
+        "ret": 0.06
+      },
+      {
+        "cod": "MWK",
+        "ret": 0.05
+      },
+      {
+        "cod": "TMT",
+        "ret": 0.05
+      },
+      {
+        "cod": "AOA",
+        "ret": 0.04
+      },
+      {
+        "cod": "MZN",
+        "ret": 0.04
+      },
+      {
+        "cod": "OMR",
+        "ret": 0.04
+      },
+      {
+        "cod": "MMK",
+        "ret": 0.03
+      },
+      {
+        "cod": "AED",
+        "ret": 0.0
+      },
+      {
+        "cod": "ANG",
+        "ret": -0.0
+      },
+      {
+        "cod": "AWG",
+        "ret": 0.0
+      },
+      {
+        "cod": "AZN",
+        "ret": 0.0
+      },
+      {
+        "cod": "BBD",
+        "ret": 0.0
+      },
+      {
+        "cod": "BHD",
+        "ret": 0.0
+      },
+      {
+        "cod": "BMD",
+        "ret": 0.0
+      },
+      {
+        "cod": "BSD",
+        "ret": 0.0
+      },
+      {
+        "cod": "ERN",
+        "ret": 0.0
+      },
+      {
+        "cod": "JOD",
+        "ret": 0.0
+      },
+      {
+        "cod": "PAB",
+        "ret": 0.0
+      },
+      {
+        "cod": "QAR",
+        "ret": 0.0
+      },
+      {
+        "cod": "SAR",
+        "ret": 0.0
+      },
+      {
+        "cod": "KGS",
+        "ret": -0.01
+      },
+      {
+        "cod": "KYD",
+        "ret": -0.01
+      },
+      {
+        "cod": "XCD",
+        "ret": -0.01
+      },
+      {
+        "cod": "HTG",
+        "ret": -0.02
+      },
+      {
+        "cod": "UZS",
+        "ret": -0.03
+      },
+      {
+        "cod": "SDG",
+        "ret": -0.05
+      },
+      {
+        "cod": "NIO",
+        "ret": -0.13
+      },
+      {
+        "cod": "DJF",
+        "ret": -0.17
+      },
+      {
+        "cod": "SBD",
+        "ret": -0.2
+      },
+      {
+        "cod": "CUP",
+        "ret": -0.21
+      },
+      {
+        "cod": "TOP",
+        "ret": -0.24
+      },
+      {
+        "cod": "TJS",
+        "ret": -0.42
+      },
+      {
+        "cod": "LBP",
+        "ret": -0.53
+      },
+      {
+        "cod": "SLE",
+        "ret": -0.6
+      },
+      {
+        "cod": "ISK",
+        "ret": -0.61
+      },
+      {
+        "cod": "BND",
+        "ret": -0.64
+      },
+      {
+        "cod": "SGD",
+        "ret": -0.64
+      },
+      {
+        "cod": "HKD",
+        "ret": -0.68
+      },
+      {
+        "cod": "MOP",
+        "ret": -0.68
+      },
+      {
+        "cod": "KES",
+        "ret": -0.71
+      },
+      {
+        "cod": "VUV",
+        "ret": -0.78
+      },
+      {
+        "cod": "GMD",
+        "ret": -0.92
+      },
+      {
+        "cod": "AUD",
+        "ret": -0.95
+      },
+      {
+        "cod": "FJD",
+        "ret": -1.06
+      },
+      {
+        "cod": "KWD",
+        "ret": -1.17
+      },
+      {
+        "cod": "GNF",
+        "ret": -1.27
+      },
+      {
+        "cod": "BIF",
+        "ret": -1.42
+      },
+      {
+        "cod": "MNT",
+        "ret": -1.44
+      },
+      {
+        "cod": "BRL",
+        "ret": -1.55
+      },
+      {
+        "cod": "KHR",
+        "ret": -1.58
+      },
+      {
+        "cod": "CDF",
+        "ret": -1.72
+      },
+      {
+        "cod": "RWF",
+        "ret": -1.74
+      },
+      {
+        "cod": "HNL",
+        "ret": -1.8
+      },
+      {
+        "cod": "MYR",
+        "ret": -1.95
+      },
+      {
+        "cod": "WST",
+        "ret": -2.25
+      },
+      {
+        "cod": "JPY",
+        "ret": -2.26
+      },
+      {
+        "cod": "ILS",
+        "ret": -2.39
+      },
+      {
+        "cod": "MUR",
+        "ret": -2.46
+      },
+      {
+        "cod": "MRU",
+        "ret": -2.49
+      },
+      {
+        "cod": "BDT",
+        "ret": -2.61
+      },
+      {
+        "cod": "ZWG",
+        "ret": -2.73
+      },
+      {
+        "cod": "BTN",
+        "ret": -2.92
+      },
+      {
+        "cod": "INR",
+        "ret": -2.92
+      },
+      {
+        "cod": "NPR",
+        "ret": -2.92
+      },
+      {
+        "cod": "PEN",
+        "ret": -3.12
+      },
+      {
+        "cod": "HUF",
+        "ret": -3.25
+      },
+      {
+        "cod": "BWP",
+        "ret": -3.29
+      },
+      {
+        "cod": "GBP",
+        "ret": -3.29
+      },
+      {
+        "cod": "BYN",
+        "ret": -3.47
+      },
+      {
+        "cod": "UYU",
+        "ret": -3.74
+      },
+      {
+        "cod": "CAD",
+        "ret": -4.01
+      },
+      {
+        "cod": "RUB",
+        "ret": -4.27
+      },
+      {
+        "cod": "LAK",
+        "ret": -4.36
+      },
+      {
+        "cod": "TWD",
+        "ret": -4.57
+      },
+      {
+        "cod": "ETB",
+        "ret": -4.81
+      },
+      {
+        "cod": "LSL",
+        "ret": -4.88
+      },
+      {
+        "cod": "NAD",
+        "ret": -4.88
+      },
+      {
+        "cod": "SZL",
+        "ret": -4.88
+      },
+      {
+        "cod": "ZAR",
+        "ret": -4.88
+      },
+      {
+        "cod": "PGK",
+        "ret": -5.46
+      },
+      {
+        "cod": "DZD",
+        "ret": -5.86
+      },
+      {
+        "cod": "NZD",
+        "ret": -6.12
+      },
+      {
+        "cod": "UAH",
+        "ret": -6.15
+      },
+      {
+        "cod": "TND",
+        "ret": -6.38
+      },
+      {
+        "cod": "CHF",
+        "ret": -6.55
+      },
+      {
+        "cod": "LKR",
+        "ret": -6.81
+      },
+      {
+        "cod": "STN",
+        "ret": -7.06
+      },
+      {
+        "cod": "THB",
+        "ret": -7.41
+      },
+      {
+        "cod": "BAM",
+        "ret": -7.5
+      },
+      {
+        "cod": "BGN",
+        "ret": -7.5
+      },
+      {
+        "cod": "CVE",
+        "ret": -7.5
+      },
+      {
+        "cod": "EUR",
+        "ret": -7.5
+      },
+      {
+        "cod": "KMF",
+        "ret": -7.5
+      },
+      {
+        "cod": "XAF",
+        "ret": -7.5
+      },
+      {
+        "cod": "XOF",
+        "ret": -7.5
+      },
+      {
+        "cod": "XPF",
+        "ret": -7.5
+      },
+      {
+        "cod": "MKD",
+        "ret": -7.55
+      },
+      {
+        "cod": "DKK",
+        "ret": -7.56
+      },
+      {
+        "cod": "RSD",
+        "ret": -7.75
+      },
+      {
+        "cod": "PHP",
+        "ret": -7.9
+      },
+      {
+        "cod": "CZK",
+        "ret": -7.98
+      },
+      {
+        "cod": "TZS",
+        "ret": -8.43
+      },
+      {
+        "cod": "MXN",
+        "ret": -8.54
+      },
+      {
+        "cod": "IDR",
+        "ret": -8.96
+      },
+      {
+        "cod": "MDL",
+        "ret": -9.22
+      },
+      {
+        "cod": "MAD",
+        "ret": -9.64
+      },
+      {
+        "cod": "ARS",
+        "ret": -10.27
+      },
+      {
+        "cod": "SEK",
+        "ret": -10.85
+      },
+      {
+        "cod": "EGP",
+        "ret": -11.54
+      },
+      {
+        "cod": "RON",
+        "ret": -11.75
+      },
+      {
+        "cod": "GHS",
+        "ret": -12.01
+      },
+      {
+        "cod": "PLN",
+        "ret": -12.16
+      },
+      {
+        "cod": "CLP",
+        "ret": -12.73
+      },
+      {
+        "cod": "IQD",
+        "ret": -13.46
+      },
+      {
+        "cod": "SYP",
+        "ret": -15.17
+      },
+      {
+        "cod": "TRY",
+        "ret": -15.44
+      },
+      {
+        "cod": "UGX",
+        "ret": -16.02
+      },
+      {
+        "cod": "LYD",
+        "ret": -16.53
+      },
+      {
+        "cod": "SSP",
+        "ret": -24.86
+      },
+      {
+        "cod": "BOB",
+        "ret": -41.77
+      },
+      {
+        "cod": "IRR",
+        "ret": -54.21
+      },
+      {
+        "cod": "VES",
+        "ret": -68.15
+      }
+    ]
   },
   "dividendos": {
     "itens": [
-      { "nome": "Petrobras", "ticker": "PETR3 e PETR4", "bi": 38.72 },
-      { "nome": "Vale", "ticker": "VALE3", "bi": 23.89 },
-      { "nome": "Bradesco", "ticker": "BBDC3 e BBDC4", "bi": 18.73 }
+      {
+        "nome": "Petrobras",
+        "ticker": "PETR3 e PETR4",
+        "bi": 38.72
+      },
+      {
+        "nome": "Vale",
+        "ticker": "VALE3",
+        "bi": 23.89
+      },
+      {
+        "nome": "Bradesco",
+        "ticker": "BBDC3 e BBDC4",
+        "bi": 18.73
+      }
     ],
-    "fonte": "Fonte: Comdinheiro. Dividendos e JCP pagos de 01/01 a 02/12/2026: valor por ação vezes o total de ações."
+    "fonte": "Fonte: Comdinheiro. Dividendos e JCP pagos de 01/01 a 02/12/2026: valor por ação vezes o total de ações.",
+    "top10": [
+      {
+        "nome": "Petrobras",
+        "ticker": "PETR3 e PETR4",
+        "bi": 38.72
+      },
+      {
+        "nome": "Vale",
+        "ticker": "VALE3",
+        "bi": 23.89
+      },
+      {
+        "nome": "Bradesco",
+        "ticker": "BBDC3 e BBDC4",
+        "bi": 18.73
+      },
+      {
+        "nome": "Itaú Unibanco",
+        "ticker": "ITUB3 e ITUB4",
+        "bi": 14.31
+      },
+      {
+        "nome": "BB Seguridade",
+        "ticker": "BBSE3",
+        "bi": 9.02
+      },
+      {
+        "nome": "Santander Brasil",
+        "ticker": "SANB11",
+        "bi": 8.14
+      },
+      {
+        "nome": "Vivo",
+        "ticker": "VIVT3",
+        "bi": 7.28
+      },
+      {
+        "nome": "BTG Pactual",
+        "ticker": "BPAC11",
+        "bi": 5.52
+      },
+      {
+        "nome": "B3",
+        "ticker": "B3SA3",
+        "bi": 4.56
+      },
+      {
+        "nome": "Caixa Seguridade",
+        "ticker": "CXSE3",
+        "bi": 4.15
+      }
+    ]
   },
   "inflacao": {
     "maiores": [
-      { "nome": "Venezuela", "v": 225.32 },
-      { "nome": "Irã", "v": 67.73 },
-      { "nome": "Turquia", "v": 24.32 }
+      {
+        "nome": "Venezuela",
+        "v": 225.32
+      },
+      {
+        "nome": "Irã",
+        "v": 67.73
+      },
+      {
+        "nome": "Turquia",
+        "v": 24.32
+      }
     ],
     "menores": [
-      { "nome": "Guiné-Bissau", "v": -0.94 },
-      { "nome": "Costa Rica", "v": -0.39 },
-      { "nome": "Brunei", "v": -0.23 }
+      {
+        "nome": "Guiné-Bissau",
+        "v": -0.94
+      },
+      {
+        "nome": "Costa Rica",
+        "v": -0.39
+      },
+      {
+        "nome": "Brunei",
+        "v": -0.23
+      }
     ],
-    "fonte": "Fonte: FMI, base mensal de preços ao consumidor (índice oficial de cada país). Variação de dezembro de 2025 a setembro de 2026, entre 118 países com dados até setembro; Sudão sem dados."
+    "fonte": "Fonte: FMI, base mensal de preços ao consumidor (índice oficial de cada país). Variação de dezembro de 2025 a setembro de 2026, entre 118 países com dados até setembro.",
+    "todos": [
+      {
+        "iso2": "VE",
+        "iso3": "VEN",
+        "v": 225.32
+      },
+      {
+        "iso2": "IR",
+        "iso3": "IRN",
+        "v": 67.73
+      },
+      {
+        "iso2": "TR",
+        "iso3": "TUR",
+        "v": 24.32
+      },
+      {
+        "iso2": "AR",
+        "iso3": "ARG",
+        "v": 23.64
+      },
+      {
+        "iso2": "RW",
+        "iso3": "RWA",
+        "v": 19.63
+      },
+      {
+        "iso2": "SL",
+        "iso3": "SLE",
+        "v": 16.49
+      },
+      {
+        "iso2": "LY",
+        "iso3": "LBY",
+        "v": 15.86
+      },
+      {
+        "iso2": "HT",
+        "iso3": "HTI",
+        "v": 12.49
+      },
+      {
+        "iso2": "EG",
+        "iso3": "EGY",
+        "v": 11.34
+      },
+      {
+        "iso2": "MW",
+        "iso3": "MWI",
+        "v": 10.91
+      },
+      {
+        "iso2": "MN",
+        "iso3": "MNG",
+        "v": 10.85
+      },
+      {
+        "iso2": "PK",
+        "iso3": "PAK",
+        "v": 8.48
+      },
+      {
+        "iso2": "UA",
+        "iso3": "UKR",
+        "v": 8.38
+      },
+      {
+        "iso2": "LA",
+        "iso3": "LAO",
+        "v": 7.71
+      },
+      {
+        "iso2": "BD",
+        "iso3": "BGD",
+        "v": 7.65
+      },
+      {
+        "iso2": "DZ",
+        "iso3": "DZA",
+        "v": 7.55
+      },
+      {
+        "iso2": "KZ",
+        "iso3": "KAZ",
+        "v": 6.93
+      },
+      {
+        "iso2": "LT",
+        "iso3": "LTU",
+        "v": 6.26
+      },
+      {
+        "iso2": "SB",
+        "iso3": "SLB",
+        "v": 6.17
+      },
+      {
+        "iso2": "BI",
+        "iso3": "BDI",
+        "v": 6.15
+      },
+      {
+        "iso2": "ME",
+        "iso3": "MNE",
+        "v": 6.09
+      },
+      {
+        "iso2": "PH",
+        "iso3": "PHL",
+        "v": 5.92
+      },
+      {
+        "iso2": "WS",
+        "iso3": "WSM",
+        "v": 5.9
+      },
+      {
+        "iso2": "CO",
+        "iso3": "COL",
+        "v": 5.74
+      },
+      {
+        "iso2": "KE",
+        "iso3": "KEN",
+        "v": 5.71
+      },
+      {
+        "iso2": "AO",
+        "iso3": "AGO",
+        "v": 5.52
+      },
+      {
+        "iso2": "RO",
+        "iso3": "ROU",
+        "v": 5.41
+      },
+      {
+        "iso2": "SR",
+        "iso3": "SUR",
+        "v": 5.19
+      },
+      {
+        "iso2": "IN",
+        "iso3": "IND",
+        "v": 5.18
+      },
+      {
+        "iso2": "NE",
+        "iso3": "NER",
+        "v": 5.03
+      },
+      {
+        "iso2": "RU",
+        "iso3": "RUS",
+        "v": 5.03
+      },
+      {
+        "iso2": "MZ",
+        "iso3": "MOZ",
+        "v": 4.99
+      },
+      {
+        "iso2": "BA",
+        "iso3": "BIH",
+        "v": 4.94
+      },
+      {
+        "iso2": "KM",
+        "iso3": "COM",
+        "v": 4.85
+      },
+      {
+        "iso2": "MU",
+        "iso3": "MUS",
+        "v": 4.81
+      },
+      {
+        "iso2": "IS",
+        "iso3": "ISL",
+        "v": 4.73
+      },
+      {
+        "iso2": "GE",
+        "iso3": "GEO",
+        "v": 4.67
+      },
+      {
+        "iso2": "GR",
+        "iso3": "GRC",
+        "v": 4.62
+      },
+      {
+        "iso2": "IT",
+        "iso3": "ITA",
+        "v": 4.6
+      },
+      {
+        "iso2": "IQ",
+        "iso3": "IRQ",
+        "v": 4.59
+      },
+      {
+        "iso2": "TN",
+        "iso3": "TUN",
+        "v": 4.52
+      },
+      {
+        "iso2": "EE",
+        "iso3": "EST",
+        "v": 4.35
+      },
+      {
+        "iso2": "ZA",
+        "iso3": "ZAF",
+        "v": 4.34
+      },
+      {
+        "iso2": "BT",
+        "iso3": "BTN",
+        "v": 4.32
+      },
+      {
+        "iso2": "ML",
+        "iso3": "MLI",
+        "v": 4.28
+      },
+      {
+        "iso2": "VN",
+        "iso3": "VNM",
+        "v": 4.2
+      },
+      {
+        "iso2": "GY",
+        "iso3": "GUY",
+        "v": 4.18
+      },
+      {
+        "iso2": "UG",
+        "iso3": "UGA",
+        "v": 4.18
+      },
+      {
+        "iso2": "BG",
+        "iso3": "BGR",
+        "v": 4.17
+      },
+      {
+        "iso2": "GT",
+        "iso3": "GTM",
+        "v": 4.17
+      },
+      {
+        "iso2": "UZ",
+        "iso3": "UZB",
+        "v": 4.17
+      },
+      {
+        "iso2": "HR",
+        "iso3": "HRV",
+        "v": 4.04
+      },
+      {
+        "iso2": "BF",
+        "iso3": "BFA",
+        "v": 3.98
+      },
+      {
+        "iso2": "US",
+        "iso3": "USA",
+        "v": 3.98
+      },
+      {
+        "iso2": "CL",
+        "iso3": "CHL",
+        "v": 3.96
+      },
+      {
+        "iso2": "BR",
+        "iso3": "BRA",
+        "v": 3.95
+      },
+      {
+        "iso2": "JM",
+        "iso3": "JAM",
+        "v": 3.87
+      },
+      {
+        "iso2": "AZ",
+        "iso3": "AZE",
+        "v": 3.78
+      },
+      {
+        "iso2": "GH",
+        "iso3": "GHA",
+        "v": 3.74
+      },
+      {
+        "iso2": "CY",
+        "iso3": "CYP",
+        "v": 3.72
+      },
+      {
+        "iso2": "PL",
+        "iso3": "POL",
+        "v": 3.7
+      },
+      {
+        "iso2": "NL",
+        "iso3": "NLD",
+        "v": 3.67
+      },
+      {
+        "iso2": "BE",
+        "iso3": "BEL",
+        "v": 3.66
+      },
+      {
+        "iso2": "ES",
+        "iso3": "ESP",
+        "v": 3.64
+      },
+      {
+        "iso2": "SV",
+        "iso3": "SLV",
+        "v": 3.6
+      },
+      {
+        "iso2": "AU",
+        "iso3": "AUS",
+        "v": 3.34
+      },
+      {
+        "iso2": "SI",
+        "iso3": "SVN",
+        "v": 3.33
+      },
+      {
+        "iso2": "ZM",
+        "iso3": "ZMB",
+        "v": 3.33
+      },
+      {
+        "iso2": "BY",
+        "iso3": "BLR",
+        "v": 3.27
+      },
+      {
+        "iso2": "TZ",
+        "iso3": "TZA",
+        "v": 3.27
+      },
+      {
+        "iso2": "IE",
+        "iso3": "IRL",
+        "v": 3.26
+      },
+      {
+        "iso2": "BH",
+        "iso3": "BHR",
+        "v": 3.25
+      },
+      {
+        "iso2": "LU",
+        "iso3": "LUX",
+        "v": 3.25
+      },
+      {
+        "iso2": "DE",
+        "iso3": "DEU",
+        "v": 3.18
+      },
+      {
+        "iso2": "FR",
+        "iso3": "FRA",
+        "v": 3.12
+      },
+      {
+        "iso2": "LV",
+        "iso3": "LVA",
+        "v": 3.1
+      },
+      {
+        "iso2": "SK",
+        "iso3": "SVK",
+        "v": 3.1
+      },
+      {
+        "iso2": "CA",
+        "iso3": "CAN",
+        "v": 3.03
+      },
+      {
+        "iso2": "NO",
+        "iso3": "NOR",
+        "v": 2.97
+      },
+      {
+        "iso2": "DO",
+        "iso3": "DOM",
+        "v": 2.93
+      },
+      {
+        "iso2": "GB",
+        "iso3": "GBR",
+        "v": 2.93
+      },
+      {
+        "iso2": "TJ",
+        "iso3": "TJK",
+        "v": 2.74
+      },
+      {
+        "iso2": "FI",
+        "iso3": "FIN",
+        "v": 2.7
+      },
+      {
+        "iso2": "CZ",
+        "iso3": "CZE",
+        "v": 2.58
+      },
+      {
+        "iso2": "AT",
+        "iso3": "AUT",
+        "v": 2.57
+      },
+      {
+        "iso2": "PA",
+        "iso3": "PAN",
+        "v": 2.55
+      },
+      {
+        "iso2": "DK",
+        "iso3": "DNK",
+        "v": 2.5
+      },
+      {
+        "iso2": "KR",
+        "iso3": "KOR",
+        "v": 2.43
+      },
+      {
+        "iso2": "LS",
+        "iso3": "LSO",
+        "v": 2.42
+      },
+      {
+        "iso2": "SN",
+        "iso3": "SEN",
+        "v": 2.36
+      },
+      {
+        "iso2": "BJ",
+        "iso3": "BEN",
+        "v": 2.35
+      },
+      {
+        "iso2": "JO",
+        "iso3": "JOR",
+        "v": 2.29
+      },
+      {
+        "iso2": "AL",
+        "iso3": "ALB",
+        "v": 2.17
+      },
+      {
+        "iso2": "ID",
+        "iso3": "IDN",
+        "v": 2.17
+      },
+      {
+        "iso2": "AM",
+        "iso3": "ARM",
+        "v": 2.15
+      },
+      {
+        "iso2": "TG",
+        "iso3": "TGO",
+        "v": 2.15
+      },
+      {
+        "iso2": "MX",
+        "iso3": "MEX",
+        "v": 2.12
+      },
+      {
+        "iso2": "TD",
+        "iso3": "TCD",
+        "v": 2.1
+      },
+      {
+        "iso2": "PY",
+        "iso3": "PRY",
+        "v": 1.94
+      },
+      {
+        "iso2": "MA",
+        "iso3": "MAR",
+        "v": 1.77
+      },
+      {
+        "iso2": "SG",
+        "iso3": "SGP",
+        "v": 1.67
+      },
+      {
+        "iso2": "IL",
+        "iso3": "ISR",
+        "v": 1.64
+      },
+      {
+        "iso2": "MY",
+        "iso3": "MYS",
+        "v": 1.55
+      },
+      {
+        "iso2": "CH",
+        "iso3": "CHE",
+        "v": 1.47
+      },
+      {
+        "iso2": "HU",
+        "iso3": "HUN",
+        "v": 1.41
+      },
+      {
+        "iso2": "SA",
+        "iso3": "SAU",
+        "v": 1.41
+      },
+      {
+        "iso2": "JP",
+        "iso3": "JPN",
+        "v": 1.33
+      },
+      {
+        "iso2": "HK",
+        "iso3": "HKG",
+        "v": 1.28
+      },
+      {
+        "iso2": "SE",
+        "iso3": "SWE",
+        "v": 1.22
+      },
+      {
+        "iso2": "MV",
+        "iso3": "MDV",
+        "v": 1.17
+      },
+      {
+        "iso2": "CI",
+        "iso3": "CIV",
+        "v": 1.15
+      },
+      {
+        "iso2": "SC",
+        "iso3": "SYC",
+        "v": 1.11
+      },
+      {
+        "iso2": "CV",
+        "iso3": "CPV",
+        "v": 0.68
+      },
+      {
+        "iso2": "CN",
+        "iso3": "CHN",
+        "v": 0.59
+      },
+      {
+        "iso2": "TL",
+        "iso3": "TLS",
+        "v": 0.08
+      },
+      {
+        "iso2": "BN",
+        "iso3": "BRN",
+        "v": -0.23
+      },
+      {
+        "iso2": "CR",
+        "iso3": "CRI",
+        "v": -0.39
+      },
+      {
+        "iso2": "GW",
+        "iso3": "GNB",
+        "v": -0.94
+      }
+    ]
   },
   "idade": {
     "destaque": "36 a 45",
     "contas": 6875147,
     "faixas": [
-      { "nome": "Até 15 anos", "contas": 54499 },
-      { "nome": "16 a 25", "contas": 675669 },
-      { "nome": "26 a 35", "contas": 1819503 },
-      { "nome": "36 a 45", "contas": 2142523 },
-      { "nome": "46 a 55", "contas": 1188230 },
-      { "nome": "56 a 65", "contas": 571577 },
-      { "nome": "66 ou mais", "contas": 423146 }
+      {
+        "nome": "Até 15 anos",
+        "contas": 54499,
+        "valor_bi": 1.4
+      },
+      {
+        "nome": "16 a 25",
+        "contas": 675669,
+        "valor_bi": 5.85
+      },
+      {
+        "nome": "26 a 35",
+        "contas": 1819503,
+        "valor_bi": 38.3
+      },
+      {
+        "nome": "36 a 45",
+        "contas": 2142523,
+        "valor_bi": 117.62
+      },
+      {
+        "nome": "46 a 55",
+        "contas": 1188230,
+        "valor_bi": 135.13
+      },
+      {
+        "nome": "56 a 65",
+        "contas": 571577,
+        "valor_bi": 126.62
+      },
+      {
+        "nome": "66 ou mais",
+        "contas": 423146,
+        "valor_bi": 222.55
+      }
     ],
-    "fonte": "Fonte: B3, contas de pessoas físicas na custódia em outubro de 2026."
+    "fonte": "Fonte: B3, contas de pessoas físicas na custódia em outubro de 2026.",
+    "valor_total_bi": 647.47
   }
 }
