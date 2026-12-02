@@ -421,7 +421,7 @@
     "ate": "01/12/2026",
     "indice": {
       "nome": "S&P 500",
-      "ret": 9.2
+      "ret": 9.3
     },
     "itens": [
       {
@@ -450,7 +450,7 @@
         "ret": 156.5
       }
     ],
-    "fonte": "Fontes: ChartRow e Yahoo Finance. Retorno total em dólar, de 31/12/2025 a 01/12/2026.",
+    "fonte": "Fontes: Redstone e ChartRow (ações) e S&P 500 Total Return (índice), conferidos no Yahoo Finance. Retorno total em dólar, de 31/12/2025 a 01/12/2026.",
     "top50": [
       {
         "ticker": "MRNA",
@@ -1402,7 +1402,7 @@
         "bi": 18.73
       }
     ],
-    "fonte": "Fonte: Comdinheiro. Dividendos e JCP pagos de 01/01 a 02/12/2026: valor por ação vezes o total de ações.",
+    "fonte": "Fonte: Comdinheiro. Estimativa: dividendos e JCP pagos de 01/01 a 02/12/2026, valor por ação vezes o total de ações (inclui tesouraria), entre 16 grandes pagadoras.",
     "top10": [
       {
         "nome": "Petrobras",

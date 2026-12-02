@@ -26,14 +26,12 @@
   .nome small { font-size: 21px; font-weight: 300; color: var(--suave); margin-left: 10px; }
   .nome b { font-weight: 700; font-variant-numeric: tabular-nums; }
   .nome b small { margin-left: 12px; }
-  .nome > span, .nome > b { position: relative; z-index: 1; background: #000; padding-right: 8px; }
-  .nome > b { padding: 0 0 0 8px; }
-  .marco { z-index: 0; }
-  .barra { position: relative; z-index: 1; }
   .barra { height: 20px; margin-top: 10px; border-radius: 4px; background: var(--verde); }
   .barra.parado { background: var(--cinza); }
-  .marco { position: absolute; top: -12px; bottom: -44px; border-left: 2px dashed #fff; }
-  .marco span { position: absolute; bottom: 0; left: 10px; white-space: nowrap; font-size: 21px; color: #fff; font-weight: 300; }
+  .bwrap { position: relative; }
+  .tick { position: absolute; top: 4px; bottom: -6px; border-left: 2px dashed #fff; }
+  .marco-rot { margin-top: -18px; }
+  .marco-rot span { display: inline-block; border-left: 2px dashed #fff; padding: 14px 0 0 10px; white-space: nowrap; font-size: 21px; color: #fff; font-weight: 300; }
   .rodape { font-size: 17px; line-height: 1.5; color: var(--suave); font-weight: 300; }
   .grande { font-size: 150px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--verde); }
   .grande small { font-size: 54px; letter-spacing: -.02em; margin-left: 14px; color: #fff; }
@@ -62,9 +60,11 @@
   // Barras com a largura proporcional ao valor absoluto; negativos em cinza.
   function barras(itens, opc = {}) {
     const max = opc.max || Math.max(...itens.map(i => Math.abs(i.x)));
+    // Índice de referência: um traço só na altura de cada barra, sem cruzar os nomes
+    const xm = opc.marco ? opc.marco[0] / max * W : 0, tick = opc.marco ? `<div class="tick" style="left:${xm - 1}px"></div>` : "";
     const linhas = itens.map(i => `<div><div class="nome"><span>${i.nome}${i.det ? `<small>${i.det}</small>` : ""}</span><b>${i.rot}${i.rot2 ? `<small>${i.rot2}</small>` : ""}</b></div>
-      ${opc.semBarra ? "" : `<div class="barra ${i.x < 0 || i.cinza ? "parado" : ""}" style="width:${Math.max(6, Math.abs(i.x) / max * W)}px"></div>`}</div>`).join("");
-    const m = opc.marco ? `<div class="marco" style="left:${opc.marco[0] / max * W}px"><span>${opc.marco[1]}</span></div>` : "";
+      ${opc.semBarra ? "" : `<div class="bwrap"><div class="barra ${i.x < 0 || i.cinza ? "parado" : ""}" style="width:${Math.max(6, Math.abs(i.x) / max * W)}px"></div>${tick}</div>`}</div>`).join("");
+    const m = opc.marco ? `<div class="marco-rot" style="padding-left:${xm - 1}px"><span>${opc.marco[1]}</span></div>` : "";
     return `<div class="barras">${linhas}${m}</div>`;
   }
   const marca = `<div class="marca">Liberta Investimentos</div>`;
@@ -76,7 +76,7 @@
 
   let h = "";
   if (n === 0) h = `${marca}<div class="graf capa"><h1>2026,<br><em>até agora</em></h1>
-      <p class="sub" style="font-size:30px;margin-top:20px">Os números do ano na bolsa, no câmbio e na inflação</p>
+      <p class="sub" style="font-size:30px;margin-top:20px">Os números do ano na bolsa, nos dividendos, no câmbio e na inflação</p>
       <ul class="lista" style="margin-top:56px">
         <li><span>01</span>As ações que mais subiram no Ibovespa</li>
         <li><span>02</span>As que mais subiram no S&amp;P 500</li>

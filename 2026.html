@@ -103,7 +103,7 @@
 <section class="notas" id="notas">
   <h2>Notas e fontes</h2>
   <div><b>Ações do Ibovespa.</b> Retorno total (com dividendos) das 76 ações da carteira do Ibovespa, de 30/12/2025 a 30/11/2026, pela Comdinheiro. Só pelo preço, sem dividendos, a ordem muda: Fleury, Assaí, Ultrapar, PRIO e Eneva lideram.</div>
-  <div><b>Ações do S&amp;P 500.</b> As 50 ações que mais subiram, em retorno em dólar de 31/12/2025 a 01/12/2026, pela Redstone e pela ChartRow, conferidas com cotações do Yahoo Finance.</div>
+  <div><b>Ações do S&amp;P 500.</b> As 50 ações que mais subiram, em retorno em dólar de 31/12/2025 a 01/12/2026, pela Redstone e pela ChartRow, conferidas com cotações do Yahoo Finance. O índice usa o S&amp;P 500 Total Return (+9,3%).</div>
   <div><b>Dividendos.</b> Dividendos e juros sobre capital próprio com pagamento de 01/01 a 02/12/2026, por ação, na Comdinheiro, vezes o total de ações ordinárias e preferenciais (inclui ações em tesouraria). Levantamento entre 16 grandes pagadoras da B3; é uma estimativa, não um total publicado pelas empresas.</div>
   <div><b>Moedas.</b> Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas, pela currency-api; as 29 principais foram conferidas com o Banco Central Europeu. O rial iraniano usa a cotação de venda no mercado livre, pelo Bonbast (135.550 para 296.000 tomans por dólar), porque a série oficial trocou de base em janeiro.</div>
   <div><b>Inflação.</b> Variação do índice oficial de preços ao consumidor de cada país de dezembro de 2025 a setembro de 2026, na base mensal de preços do FMI. Entram os 118 países com dado até setembro.</div>
@@ -160,17 +160,17 @@
     { id: "dividendos", k: "03 · Dividendos", gx: "100%", gy: "100%", estado: { n: 3 },
       controles: [["n", [[3, "Top 3"], [5, "Top 5"], [10, "Top 10"]]]],
       heroi: () => ({ rot: "A empresa que mais pagou dividendos em 2026", nome: dv[0].nome, v: dv[0].bi, fmt: v => "R$ " + nf(1).format(v) + " bi",
-        extra: `Somando dividendos e juros sobre capital próprio pagos de janeiro a novembro.` }),
+        extra: `Somando dividendos e juros sobre capital próprio pagos de 1º de janeiro a 2 de dezembro.` }),
       vista: e => ({ titulo: [`As ${e.n} empresas que `, ["mais pagaram dividendos"], " em 2026"], sub: "Dividendos e juros sobre capital próprio pagos no ano, em reais", posicao: true,
         secoes: [{ itens: corte(dv, e.n).map(i => ({ nome: i.nome, det: i.ticker, x: i.bi, rot: "R$ " + nf(1).format(i.bi) + " bi" })) }],
-        fonte: D.dividendos.fonte + " Levantamento entre 16 grandes pagadoras.", aviso: true }),
+        fonte: D.dividendos.fonte, aviso: true }),
       csv: () => [["Posição", "Empresa", "Códigos", "Pagos em 2026 (R$ bilhões)"], ...dv.map((i, p) => [p + 1, i.nome, i.ticker, i.bi])] },
 
     { id: "moedas", k: "04 · Moedas", gx: "0%", gy: "100%", estado: { lado: "alta", n: 3 },
       controles: [["lado", [["alta", "Mais ganharam"], ["baixa", "Mais perderam"]]], ["n", [[3, "Top 3"], [5, "Top 5"], [10, "Top 10"], ["todas", "Todas"]]]],
       heroi: e => { const x = e.lado === "alta" ? mo[0] : mo[mo.length - 1], br = mo.findIndex(m => m.cod === "BRL");
         return { rot: e.lado === "alta" ? "A moeda que mais ganhou contra o dólar em 2026" : "A moeda que mais perdeu contra o dólar em 2026", nome: x.nome, v: x.ret, fmt: pct,
-          extra: `E o real? <b>${pct(mo[br].ret)}</b>, ${br + 1}º entre ${mo.length} moedas.` }; },
+          extra: `E o real? <b>${pct(mo[br].ret)}</b>, ${e.lado === "alta" ? br + 1 : mo.length - br}ª moeda que mais ${e.lado === "alta" ? "ganhou" : "perdeu"}, entre ${mo.length}.` }; },
       vista: e => { const l = e.lado === "alta" ? mo : [...mo].reverse(); const it = corte(l, e.n), max = Math.max(...it.map(i => Math.abs(i.ret)));
         return { titulo: e.n === "todas" ? [`As ${mo.length} moedas `, ["contra o dólar"], " em 2026"] : [`As ${it.length} moedas que mais `, [e.lado === "alta" ? "ganharam" : "perderam"], " em 2026"],
           sub: `Variação contra o dólar no ano · real: ${pct(D.moedas.real)}`, posicao: true, max,
@@ -181,7 +181,7 @@
       controles: [["lado", [["alta", "Mais alta"], ["baixa", "Mais baixa"]]], ["n", [[3, "Top 3"], [5, "Top 5"], [10, "Top 10"], ["todas", "Todos"]]]],
       heroi: e => { const x = e.lado === "alta" ? inf[0] : inf[inf.length - 1], br = inf.findIndex(p => p.iso3 === "BRA");
         return { rot: e.lado === "alta" ? "Onde a inflação mais subiu em 2026" : "Onde os preços mais caíram em 2026", nome: x.nome, v: x.v, fmt: pctS,
-          extra: `E o Brasil? <b>${pctS(inf[br].v)}</b>, ${br + 1}º entre ${inf.length} países.` }; },
+          extra: `E o Brasil? <b>${pctS(inf[br].v)}</b>, ${e.lado === "alta" ? br + 1 : inf.length - br}º com a inflação mais ${e.lado === "alta" ? "alta" : "baixa"}, entre ${inf.length} países.` }; },
       vista: e => { const l = e.lado === "alta" ? inf : [...inf].reverse(); const it = corte(l, e.n);
         return { titulo: e.n === "todas" ? ["A inflação de ", [`${inf.length} países`], " em 2026"] : ["Onde a inflação está ", [e.lado === "alta" ? "mais alta" : "mais baixa"], " em 2026"],
           sub: "Inflação ao consumidor acumulada de janeiro a setembro", posicao: true,
