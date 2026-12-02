@@ -50,14 +50,14 @@
     "maiores": [
       { "nome": "Venezuela", "v": 225.32 },
       { "nome": "Irã", "v": 67.73 },
-      { "nome": "Turquia", "v": 24.32 }
+      { "nome": "Sudão", "v": 26.54 }
     ],
     "menores": [
       { "nome": "Guiné-Bissau", "v": -0.94 },
       { "nome": "Costa Rica", "v": -0.39 },
       { "nome": "Brunei", "v": -0.23 }
     ],
-    "fonte": "Fonte: FMI, base mensal de preços ao consumidor (índice oficial de cada país). Variação de dezembro de 2025 a setembro de 2026, entre 118 países com dados até setembro; Sudão sem dados."
+    "fonte": "Fontes: FMI, base mensal de preços ao consumidor (índice oficial de cada país); Sudão pelo Central Bureau of Statistics do país. Variação de dezembro de 2025 a setembro de 2026, entre 119 países com dados até setembro."
   },
   "idade": {
     "destaque": "36 a 45",
