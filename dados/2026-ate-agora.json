@@ -1,0 +1,76 @@
+{
+  "gerado_em": "2026-12-02",
+  "ibov": {
+    "ate": "30/11/2026",
+    "indice": { "nome": "Ibovespa", "ret": 10.69 },
+    "itens": [
+      { "nome": "Ultrapar", "ticker": "UGPA3", "ret": 66.27 },
+      { "nome": "Fleury", "ticker": "FLRY3", "ret": 64.07 },
+      { "nome": "Assaí", "ticker": "ASAI3", "ret": 58.27 },
+      { "nome": "PRIO", "ticker": "PRIO3", "ret": 52.22 },
+      { "nome": "Petrobras", "ticker": "PETR3", "ret": 51.57 }
+    ],
+    "fonte": "Fonte: Comdinheiro. Retorno total (com dividendos) das ações do Ibovespa, de 30/12/2025 a 30/11/2026."
+  },
+  "sp500": {
+    "ate": "01/12/2026",
+    "indice": { "nome": "S&P 500", "ret": 9.2 },
+    "itens": [
+      { "nome": "Moderna", "ticker": "MRNA", "ret": 708.9 },
+      { "nome": "Sandisk", "ticker": "SNDK", "ret": 216.4 },
+      { "nome": "Dell", "ticker": "DELL", "ret": 183.4 },
+      { "nome": "Bloom Energy", "ticker": "BE", "ret": 161.5 },
+      { "nome": "Micron", "ticker": "MU", "ret": 156.5 }
+    ],
+    "fonte": "Fontes: ChartRow e Yahoo Finance. Retorno total em dólar, de 31/12/2025 a 01/12/2026."
+  },
+  "moedas": {
+    "melhores": [
+      { "nome": "Colón (Costa Rica)", "ret": 12.11 },
+      { "nome": "Tenge (Cazaquistão)", "ret": 10.87 },
+      { "nome": "Dólar liberiano", "ret": 9.20 }
+    ],
+    "piores": [
+      { "nome": "Bolívar (Venezuela)", "ret": -68.15 },
+      { "nome": "Rial (Irã)", "ret": -46.05 },
+      { "nome": "Boliviano (Bolívia)", "ret": -41.77 }
+    ],
+    "real": -1.55,
+    "fonte": "Fontes: currency-api, conferida com o BCE. Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas. Rial iraniano desde 15/01/2026, quando a série passou da cotação oficial para a de mercado."
+  },
+  "dividendos": {
+    "itens": [
+      { "nome": "Petrobras", "ticker": "PETR3 e PETR4", "bi": 38.72 },
+      { "nome": "Vale", "ticker": "VALE3", "bi": 23.89 },
+      { "nome": "Bradesco", "ticker": "BBDC3 e BBDC4", "bi": 18.73 }
+    ],
+    "fonte": "Fonte: Comdinheiro. Dividendos e JCP pagos de 01/01 a 02/12/2026: valor por ação vezes o total de ações."
+  },
+  "inflacao": {
+    "maiores": [
+      { "nome": "Venezuela", "v": 467.9 },
+      { "nome": "Irã", "v": 78.6 },
+      { "nome": "Sudão", "v": 41.3 }
+    ],
+    "menores": [
+      { "nome": "Níger", "v": -1.9 },
+      { "nome": "Costa Rica", "v": -0.8 },
+      { "nome": "Chade", "v": -0.7 }
+    ],
+    "fonte": "Fonte: FMI (World Economic Outlook). Projeção da inflação média ao consumidor em 2026, entre 191 países."
+  },
+  "idade": {
+    "destaque": "36 a 45",
+    "contas": 6875147,
+    "faixas": [
+      { "nome": "Até 15 anos", "contas": 54499 },
+      { "nome": "16 a 25", "contas": 675669 },
+      { "nome": "26 a 35", "contas": 1819503 },
+      { "nome": "36 a 45", "contas": 2142523 },
+      { "nome": "46 a 55", "contas": 1188230 },
+      { "nome": "56 a 65", "contas": 571577 },
+      { "nome": "66 ou mais", "contas": 423146 }
+    ],
+    "fonte": "Fonte: B3, contas de pessoas físicas na custódia em outubro de 2026."
+  }
+}
