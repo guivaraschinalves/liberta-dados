@@ -32,11 +32,11 @@
     ],
     "piores": [
       { "nome": "Bolívar (Venezuela)", "ret": -68.15 },
-      { "nome": "Rial (Irã)", "ret": -46.05 },
+      { "nome": "Rial (Irã)", "ret": -54.21 },
       { "nome": "Boliviano (Bolívia)", "ret": -41.77 }
     ],
     "real": -1.55,
-    "fonte": "Fontes: currency-api, conferida com o BCE. Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas. Rial iraniano desde 15/01/2026, quando a série passou da cotação oficial para a de mercado."
+    "fonte": "Fontes: currency-api, conferida com o BCE; rial iraniano no mercado livre, pelo Bonbast. Variação contra o dólar de 31/12/2025 a 01/12/2026, entre 149 moedas."
   },
   "dividendos": {
     "itens": [
