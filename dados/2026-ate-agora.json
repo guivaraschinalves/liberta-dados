@@ -48,16 +48,16 @@
   },
   "inflacao": {
     "maiores": [
-      { "nome": "Venezuela", "v": 467.9 },
-      { "nome": "Irã", "v": 78.6 },
-      { "nome": "Sudão", "v": 41.3 }
+      { "nome": "Venezuela", "v": 225.32 },
+      { "nome": "Irã", "v": 67.73 },
+      { "nome": "Turquia", "v": 24.32 }
     ],
     "menores": [
-      { "nome": "Níger", "v": -1.9 },
-      { "nome": "Costa Rica", "v": -0.8 },
-      { "nome": "Chade", "v": -0.7 }
+      { "nome": "Guiné-Bissau", "v": -0.94 },
+      { "nome": "Costa Rica", "v": -0.39 },
+      { "nome": "Brunei", "v": -0.23 }
     ],
-    "fonte": "Fonte: FMI (World Economic Outlook). Projeção da inflação média ao consumidor em 2026, entre 191 países."
+    "fonte": "Fonte: FMI, base mensal de preços ao consumidor (índice oficial de cada país). Variação de dezembro de 2025 a setembro de 2026, entre 118 países com dados até setembro; Sudão sem dados."
   },
   "idade": {
     "destaque": "36 a 45",

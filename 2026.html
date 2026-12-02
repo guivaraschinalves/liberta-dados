@@ -100,7 +100,7 @@
     ${rodape(D.dividendos.fonte)}`;
   if (n === 5) {
     const I = D.inflacao;
-    h = `${marca}<h1>Onde a inflação está <em>mais alta</em> e mais baixa em 2026</h1><p class="sub">Inflação média ao consumidor no ano, projeção do FMI</p>
+    h = `${marca}<h1>Onde a inflação está <em>mais alta</em> e mais baixa em 2026</h1><p class="sub">Inflação ao consumidor acumulada de janeiro a setembro</p>
       <div class="graf"><div class="secao">Mais alta</div>${barras(I.maiores.map(i => ({ nome: i.nome, x: i.v, rot: nf(1).format(i.v) + "%" })))}
       <div class="secao neg">Mais baixa</div>${barras(I.menores.map(i => ({ nome: i.nome, x: i.v, rot: (i.v < 0 ? "−" : "") + nf(1).format(Math.abs(i.v)) + "%", rot2: i.v < 0 ? "deflação" : "" })), { semBarra: true })}</div>
       ${rodape(I.fonte, false)}`;
